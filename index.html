@@ -17,10 +17,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   
-  <!-- Icons & Bootstrap 5 -->
+  <!-- Icons, Bootstrap 5 & html2canvas for Digital Appreciation Card -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   
   <style>
     :root {
@@ -254,11 +255,11 @@
     @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
     /* ============================================================
-       COLLAPSIBLE LEFT SIDEBAR ADMIN WORKSPACE (NEW v4.0)
+       COLLAPSIBLE LEFT SIDEBAR ADMIN WORKSPACE (FULL HEIGHT WITHOUT PUBLIC HEADER/FOOTER)
        ============================================================ */
     .admin-workspace-layout {
       display: flex;
-      min-height: calc(100vh - 130px);
+      min-height: calc(100vh - 52px);
       background-color: var(--bg-body);
     }
 
@@ -272,10 +273,11 @@
       transition: width 0.28s cubic-bezier(0.4, 0, 0.2, 1);
       flex-shrink: 0;
       position: sticky;
-      top: 67px;
-      height: calc(100vh - 67px);
+      top: 52px;
+      height: calc(100vh - 52px);
       z-index: 1010;
       overflow-x: hidden;
+      overflow-y: auto;
     }
 
     .admin-sidebar.collapsed {
@@ -359,7 +361,7 @@
       .admin-sidebar {
         position: fixed;
         left: -270px;
-        top: 67px;
+        top: 52px;
         width: 260px !important;
         transition: left 0.3s ease;
       }
@@ -396,6 +398,40 @@
       justify-content: center;
       font-size: 1.5rem;
       flex-shrink: 0;
+    }
+
+    /* DIGITAL APPRECIATION CARD */
+    .appreciation-card-canvas {
+      background: linear-gradient(135deg, #051526 0%, #0a2540 60%, #10375c 100%);
+      color: #ffffff;
+      border: 3px solid #f59e0b;
+      border-radius: 18px;
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 18px 36px rgba(5, 21, 38, 0.35);
+      text-align: center;
+    }
+    .appreciation-card-canvas::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px dashed rgba(245, 158, 11, 0.45);
+      border-radius: 12px;
+      pointer-events: none;
+    }
+    .appreciation-medal {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      color: #051526;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.45);
     }
 
     /* BLOGGER-STYLE EDITOR TOOLBAR */
@@ -519,93 +555,98 @@
   <!-- TOP READING PROGRESS BAR -->
   <div id="topScrollIndicator"></div>
 
-  <!-- TOP BAR -->
-  <div class="top-bar d-flex justify-content-between align-items-center">
-    <div class="d-flex align-items-center gap-3">
-      <a href="https://maps.google.com" target="_blank" rel="noopener"><i class="fa-solid fa-location-dot text-warning me-1"></i> Sekretariat</a>
-      <a href="mailto:sekretariat@jsit.or.id" class="d-none d-sm-inline"><i class="fa-solid fa-envelope text-warning me-1"></i> sekretariat@jsit.or.id</a>
-      <span class="text-secondary">|</span>
-      <span><i class="fa-regular fa-clock text-warning me-1"></i> <span id="digital-clock">Memuat waktu...</span></span>
-    </div>
-    <div class="d-flex align-items-center gap-3">
-      <a href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-      <a href="https://youtube.com" target="_blank" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
-      <a href="https://tiktok.com" target="_blank" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
-    </div>
-  </div>
-
-  <!-- NAVBAR UTAMA -->
-  <header class="navbar-public">
-    <div class="container-fluid px-lg-4 d-flex align-items-center justify-content-between">
-      <div class="brand-logo" onclick="filterPublicCategory('ALL')">
-        <div class="brand-badge">
-          <i class="fa-solid fa-feather-pointed"></i>
-        </div>
-        <div>
-          <div class="fw-bold fs-5 lh-1 text-white">JSIT Lampung</div>
-          <small class="text-warning fw-semibold" id="portalTaglineText" style="font-size: 0.7rem; letter-spacing: 1px;">PORTAL REDAKSI & PERS</small>
-        </div>
+  <!-- ============================================================
+       HEADER PORTAL PUBLIK (OTOMATIS DISEMBUNYIKAN SAAT DI PORTAL ADMIN)
+       ============================================================ -->
+  <div id="publicChromeHeader">
+    <!-- TOP BAR -->
+    <div class="top-bar d-flex justify-content-between align-items-center">
+      <div class="d-flex align-items-center gap-3">
+        <a href="https://maps.google.com" id="topbarLocationLink" target="_blank" rel="noopener"><i class="fa-solid fa-location-dot text-warning me-1"></i> Sekretariat</a>
+        <a href="mailto:sekretariat@jsit.or.id" id="topbarEmailLink" class="d-none d-sm-inline"><i class="fa-solid fa-envelope text-warning me-1"></i> <span id="topbarEmailLabel">sekretariat@jsit.or.id</span></a>
+        <span class="text-secondary">|</span>
+        <span><i class="fa-regular fa-clock text-warning me-1"></i> <span id="digital-clock">Memuat waktu...</span></span>
       </div>
+      <div class="d-flex align-items-center gap-3">
+        <a href="https://instagram.com" id="topbarIgLink" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://youtube.com" id="topbarYtLink" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        <a href="https://tiktok.com" id="topbarTtLink" target="_blank" rel="noopener" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+      </div>
+    </div>
 
-      <!-- MENU DESKTOP -->
-      <nav class="d-none d-lg-flex align-items-center gap-1">
-        <a href="javascript:void(0)" onclick="filterPublicCategory('ALL')" class="nav-cat-link active" data-cat="ALL">Beranda</a>
-        <a href="javascript:void(0)" onclick="filterPublicCategory('Kegiatan')" class="nav-cat-link" data-cat="Kegiatan">Kegiatan</a>
-        <a href="javascript:void(0)" onclick="filterPublicCategory('Nasional')" class="nav-cat-link" data-cat="Nasional">Nasional</a>
-        <a href="javascript:void(0)" onclick="filterPublicCategory('Wilayah')" class="nav-cat-link" data-cat="Wilayah">Wilayah</a>
-        <a href="javascript:void(0)" onclick="filterPublicCategory('Daerah')" class="nav-cat-link" data-cat="Daerah">Daerah</a>
-        <a href="javascript:void(0)" onclick="filterPublicCategory('Opini')" class="nav-cat-link" data-cat="Opini">Opini</a>
-        <a href="javascript:void(0)" onclick="filterPublicCategory('Prestasi')" class="nav-cat-link" data-cat="Prestasi">Prestasi</a>
-      </nav>
+    <!-- NAVBAR UTAMA -->
+    <header class="navbar-public">
+      <div class="container-fluid px-lg-4 d-flex align-items-center justify-content-between">
+        <div class="brand-logo" onclick="filterPublicCategory('ALL')">
+          <div class="brand-badge">
+            <i class="fa-solid fa-feather-pointed"></i>
+          </div>
+          <div>
+            <div class="fw-bold fs-5 lh-1 text-white">JSIT Lampung</div>
+            <small class="text-warning fw-semibold" id="portalTaglineText" style="font-size: 0.7rem; letter-spacing: 1px;">PORTAL REDAKSI & PERS</small>
+          </div>
+        </div>
 
-      <!-- ACTION CONTROLS -->
-      <div class="d-flex align-items-center gap-2">
-        <div class="search-wrapper" id="searchBox">
-          <input type="text" class="search-input" id="searchInput" placeholder="Cari berita, label..." oninput="handlePublicSearch()">
-          <button class="nav-icon-btn search-trigger" id="searchBtn" title="Cari Berita">
-            <i class="fa-solid fa-magnifying-glass"></i>
+        <!-- MENU DESKTOP -->
+        <nav class="d-none d-lg-flex align-items-center gap-1">
+          <a href="javascript:void(0)" onclick="filterPublicCategory('ALL')" class="nav-cat-link active" data-cat="ALL">Beranda</a>
+          <a href="javascript:void(0)" onclick="filterPublicCategory('Kegiatan')" class="nav-cat-link" data-cat="Kegiatan">Kegiatan</a>
+          <a href="javascript:void(0)" onclick="filterPublicCategory('Nasional')" class="nav-cat-link" data-cat="Nasional">Nasional</a>
+          <a href="javascript:void(0)" onclick="filterPublicCategory('Wilayah')" class="nav-cat-link" data-cat="Wilayah">Wilayah</a>
+          <a href="javascript:void(0)" onclick="filterPublicCategory('Daerah')" class="nav-cat-link" data-cat="Daerah">Daerah</a>
+          <a href="javascript:void(0)" onclick="filterPublicCategory('Opini')" class="nav-cat-link" data-cat="Opini">Opini</a>
+          <a href="javascript:void(0)" onclick="filterPublicCategory('Prestasi')" class="nav-cat-link" data-cat="Prestasi">Prestasi</a>
+        </nav>
+
+        <!-- ACTION CONTROLS -->
+        <div class="d-flex align-items-center gap-2">
+          <div class="search-wrapper" id="searchBox">
+            <input type="text" class="search-input" id="searchInput" placeholder="Cari berita, label..." oninput="handlePublicSearch()">
+            <button class="nav-icon-btn search-trigger" id="searchBtn" title="Cari Berita">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+          </div>
+
+          <!-- BOOKMARK / BACAAN TERSIMPAN -->
+          <button class="nav-icon-btn" onclick="showSavedBookmarksModal()" title="Artikel Tersimpan (Baca Nanti)">
+            <i class="fa-solid fa-bookmark"></i>
+            <span class="bookmark-dot d-none" id="bookmarkCounterBadge">0</span>
+          </button>
+
+          <!-- LOGIN / RUANG REDAKSI -->
+          <button class="nav-icon-btn gold-btn" id="loginPortalBtn" title="Ruang Redaksi / Admin" onclick="handleLoginIconClick()">
+            <i class="fa-solid fa-user-pen" id="loginIconSymbol"></i>
+          </button>
+
+          <!-- DARK / LIGHT MODE -->
+          <button class="nav-icon-btn" id="theme-toggle" title="Ganti Mode Gelap/Terang">
+            <i class="fa-solid fa-moon" id="theme-icon"></i>
+          </button>
+
+          <!-- MOBILE DRAWER -->
+          <button class="nav-icon-btn d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#mobileNav" title="Menu">
+            <i class="fa-solid fa-bars"></i>
           </button>
         </div>
-
-        <!-- BOOKMARK / BACAAN TERSIMPAN -->
-        <button class="nav-icon-btn" onclick="showSavedBookmarksModal()" title="Artikel Tersimpan (Baca Nanti)">
-          <i class="fa-solid fa-bookmark"></i>
-          <span class="bookmark-dot d-none" id="bookmarkCounterBadge">0</span>
-        </button>
-
-        <!-- LOGIN / RUANG REDAKSI -->
-        <button class="nav-icon-btn gold-btn" id="loginPortalBtn" title="Ruang Redaksi / Admin" onclick="handleLoginIconClick()">
-          <i class="fa-solid fa-user-pen" id="loginIconSymbol"></i>
-        </button>
-
-        <!-- DARK / LIGHT MODE -->
-        <button class="nav-icon-btn" id="theme-toggle" title="Ganti Mode Gelap/Terang">
-          <i class="fa-solid fa-moon" id="theme-icon"></i>
-        </button>
-
-        <!-- MOBILE DRAWER -->
-        <button class="nav-icon-btn d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#mobileNav" title="Menu">
-          <i class="fa-solid fa-bars"></i>
-        </button>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <!-- OFFCANVAS MOBILE MENU -->
-  <div class="offcanvas offcanvas-end bg-dark text-white" tabindex="-1" id="mobileNav">
-    <div class="offcanvas-header border-bottom border-secondary">
-      <h5 class="offcanvas-title fw-bold text-warning"><i class="fa-solid fa-feather-pointed me-2"></i>Rubrik Redaksi</h5>
-      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
-    </div>
-    <div class="offcanvas-body">
-      <div class="d-grid gap-2">
-        <button class="btn btn-outline-warning text-start fw-semibold" data-bs-dismiss="offcanvas" onclick="filterPublicCategory('ALL')"><i class="bi bi-house-door me-2"></i> Semua Berita (Beranda)</button>
-        <button class="btn btn-outline-light text-start" data-bs-dismiss="offcanvas" onclick="filterPublicCategory('Kegiatan')"><i class="bi bi-camera-reels me-2 text-warning"></i> Liputan Kegiatan</button>
-        <button class="btn btn-outline-light text-start" data-bs-dismiss="offcanvas" onclick="filterPublicCategory('Nasional')"><i class="bi bi-flag me-2 text-warning"></i> Berita Nasional</button>
-        <button class="btn btn-outline-light text-start" data-bs-dismiss="offcanvas" onclick="filterPublicCategory('Wilayah')"><i class="bi bi-geo-alt me-2 text-warning"></i> Berita Wilayah</button>
-        <button class="btn btn-outline-light text-start" data-bs-dismiss="offcanvas" onclick="filterPublicCategory('Daerah')"><i class="bi bi-pin-map me-2 text-warning"></i> Berita Daerah</button>
-        <button class="btn btn-outline-light text-start" data-bs-dismiss="offcanvas" onclick="filterPublicCategory('Opini')"><i class="bi bi-chat-quote me-2 text-warning"></i> Artikel Opini</button>
-        <button class="btn btn-outline-light text-start" data-bs-dismiss="offcanvas" onclick="filterPublicCategory('Prestasi')"><i class="bi bi-trophy me-2 text-warning"></i> Prestasi Organisasi</button>
+    <!-- OFFCANVAS MOBILE MENU -->
+    <div class="offcanvas offcanvas-end bg-dark text-white" tabindex="-1" id="mobileNav">
+      <div class="offcanvas-header border-bottom border-secondary">
+        <h5 class="offcanvas-title fw-bold text-warning"><i class="fa-solid fa-feather-pointed me-2"></i>Rubrik Redaksi</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+      </div>
+      <div class="offcanvas-body">
+        <div class="d-grid gap-2">
+          <button class="btn btn-outline-warning text-start fw-semibold" data-bs-dismiss="offcanvas" onclick="filterPublicCategory('ALL')"><i class="bi bi-house-door me-2"></i> Semua Berita (Beranda)</button>
+          <button class="btn btn-outline-light text-start" data-bs-dismiss="offcanvas" onclick="filterPublicCategory('Kegiatan')"><i class="bi bi-camera-reels me-2 text-warning"></i> Liputan Kegiatan</button>
+          <button class="btn btn-outline-light text-start" data-bs-dismiss="offcanvas" onclick="filterPublicCategory('Nasional')"><i class="bi bi-flag me-2 text-warning"></i> Berita Nasional</button>
+          <button class="btn btn-outline-light text-start" data-bs-dismiss="offcanvas" onclick="filterPublicCategory('Wilayah')"><i class="bi bi-geo-alt me-2 text-warning"></i> Berita Wilayah</button>
+          <button class="btn btn-outline-light text-start" data-bs-dismiss="offcanvas" onclick="filterPublicCategory('Daerah')"><i class="bi bi-pin-map me-2 text-warning"></i> Berita Daerah</button>
+          <button class="btn btn-outline-light text-start" data-bs-dismiss="offcanvas" onclick="filterPublicCategory('Opini')"><i class="bi bi-chat-quote me-2 text-warning"></i> Artikel Opini</button>
+          <button class="btn btn-outline-light text-start" data-bs-dismiss="offcanvas" onclick="filterPublicCategory('Prestasi')"><i class="bi bi-trophy me-2 text-warning"></i> Prestasi Organisasi</button>
+        </div>
       </div>
     </div>
   </div>
@@ -685,19 +726,22 @@
 
   <!-- ================= 2. SISTEM REDAKSI & DASHBOARD MULTIUSER ================= -->
   <section id="portalSystemView" class="d-none">
-    <!-- STATUS BAR REDAKSI -->
-    <div class="bg-dark text-white py-2 border-bottom border-warning">
+    <!-- STATUS BAR REDAKSI (TOP BAR KHUSUS RUANG REDAKSI) -->
+    <div class="bg-dark text-white py-2 border-bottom border-warning sticky-top" style="z-index: 1030;">
       <div class="container-fluid px-lg-4 d-flex flex-wrap justify-content-between align-items-center gap-2">
         <div class="d-flex align-items-center gap-2">
           <button type="button" id="btnMobileSidebarToggle" onclick="toggleAdminSidebarMobile()" class="btn btn-sm btn-outline-warning d-lg-none d-none">
-            <i class="bi bi-layout-sidebar-inset"></i> Menu Admin
+            <i class="bi bi-layout-sidebar-inset"></i> Menu
           </button>
-          <span class="badge bg-warning text-dark"><i class="bi bi-shield-lock-fill me-1"></i>MEJA REDAKSI</span>
+          <span class="badge bg-warning text-dark fw-bold"><i class="bi bi-shield-lock-fill me-1"></i>MEJA REDAKSI JSIT</span>
           <span id="navUserInfo" class="small text-light">Status: Tamu</span>
         </div>
-        <div class="d-flex gap-2">
+        <div class="d-flex align-items-center gap-2">
+          <button type="button" id="themeToggleSystem" onclick="document.getElementById('theme-toggle').click()" class="btn btn-outline-light btn-sm rounded-circle" title="Mode Gelap/Terang">
+            <i class="bi bi-circle-half"></i>
+          </button>
           <button type="button" onclick="showPublicPortal()" class="btn btn-outline-light btn-sm rounded-pill px-3">
-            <i class="bi bi-globe2 me-1"></i> Portal Publik
+            <i class="bi bi-globe2 me-1"></i> Lihat Portal Utama
           </button>
           <button type="button" id="btnLogoutSystem" onclick="logout()" class="btn btn-danger btn-sm rounded-pill px-3 d-none">
             <i class="bi bi-box-arrow-right me-1"></i> Keluar
@@ -900,7 +944,7 @@
           </button>
         </div>
 
-        <div class="sidebar-section-title">Utama</div>
+        <div class="sidebar-section-title">Utama & Laporan</div>
         <a class="admin-side-link active" data-target="dashTab" onclick="switchAdminTab(this, 'dashTab')" title="Dashboard">
           <i class="bi bi-grid-1x2-fill text-warning"></i>
           <span class="sidebar-label-text">Dashboard</span>
@@ -908,6 +952,10 @@
         <a class="admin-side-link" data-target="analyticsTab" onclick="switchAdminTab(this, 'analyticsTab')" title="Analitik Redaksi">
           <i class="bi bi-graph-up-arrow text-info"></i>
           <span class="sidebar-label-text">Analitik Redaksi</span>
+        </a>
+        <a class="admin-side-link" data-target="journalistRecapTab" onclick="switchAdminTab(this, 'journalistRecapTab')" title="Rekap & Apresiasi Jurnalis">
+          <i class="bi bi-award-fill text-warning"></i>
+          <span class="sidebar-label-text">Apresiasi Jurnalis</span>
         </a>
 
         <div class="sidebar-section-title">Konten & Editorial</div>
@@ -930,7 +978,7 @@
           <i class="bi bi-people-fill text-light"></i>
           <span class="sidebar-label-text">Kelola Jurnalis</span>
         </a>
-        <a class="admin-side-link" data-target="settingsTab" onclick="switchAdminTab(this, 'settingsTab')" title="Pengaturan Portal">
+        <a class="admin-side-link" data-target="settingsTab" onclick="switchAdminTab(this, 'settingsTab')" title="Pengaturan Portal & Topbar">
           <i class="bi bi-sliders text-warning"></i>
           <span class="sidebar-label-text">Pengaturan Portal</span>
         </a>
@@ -939,7 +987,7 @@
       <!-- KONTEN UTAMA KANAN ADMIN -->
       <div class="admin-main-content">
 
-        <!-- 1. MENU DASHBOARD (RINGKASAN OPERASIONAL & STAT CARDS DENGAN IKON) -->
+        <!-- 1. MENU DASHBOARD -->
         <div id="dashTab" class="tab-content-admin">
           <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
             <div>
@@ -951,7 +999,7 @@
             </button>
           </div>
 
-          <!-- 4 STAT CARDS DENGAN IKON SESUAI -->
+          <!-- 4 STAT CARDS DENGAN IKON -->
           <div class="row g-3 mb-4">
             <div class="col-12 col-sm-6 col-xl-3">
               <div class="stat-card-modern d-flex align-items-center justify-content-between">
@@ -1023,7 +1071,7 @@
           </div>
         </div>
 
-        <!-- 2. MENU ANALITIK REDAKSI (DIPISAHKAN & FULL POWER) -->
+        <!-- 2. MENU ANALITIK REDAKSI -->
         <div id="analyticsTab" class="tab-content-admin d-none">
           <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
             <div>
@@ -1035,7 +1083,6 @@
             </button>
           </div>
 
-          <!-- KPI ANALITIK -->
           <div class="row g-3 mb-4">
             <div class="col-md-4">
               <div class="stat-card-modern d-flex align-items-center justify-content-between">
@@ -1070,7 +1117,6 @@
           </div>
 
           <div class="row g-4">
-            <!-- DISTRIBUSI LABEL / KATEGORI -->
             <div class="col-lg-6">
               <div class="card card-editorial p-4 h-100">
                 <h5 class="fw-bold mb-3"><i class="bi bi-tags-fill text-warning me-2"></i>Distribusi Artikel Berdasarkan Label</h5>
@@ -1078,7 +1124,6 @@
               </div>
             </div>
 
-            <!-- TOP 5 ARTIKEL TERPOPULER -->
             <div class="col-lg-6">
               <div class="card card-editorial p-4 h-100">
                 <h5 class="fw-bold mb-3"><i class="bi bi-trophy-fill text-warning me-2"></i>5 Artikel Paling Banyak Dibaca</h5>
@@ -1091,12 +1136,66 @@
           </div>
         </div>
 
-        <!-- 3. MENU TULIS / EDIT POSTINGAN ALA BLOGGER -->
+        <!-- 3. MENU REKAP & KARTU APRESIASI JURNALIS (BARU v5.0) -->
+        <div id="journalistRecapTab" class="tab-content-admin d-none card card-editorial p-4">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4 pb-3 border-bottom">
+            <div>
+              <h4 class="editorial-serif fw-bold mb-1"><i class="bi bi-award-fill text-warning me-2"></i>Rekap Kontribusi & Apresiasi Jurnalis</h4>
+              <p class="text-muted small mb-0">Urutan jurnalis dari tulisan terbanyak ke paling sedikit beserta kartu apresiasi digital siap kirim via WhatsApp.</p>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              <select id="recapPeriodFilter" class="form-select form-select-sm w-auto border-warning fw-semibold" onchange="renderJournalistRecapTable(true)">
+                <option value="1M">Periode: 1 Bulan Terakhir</option>
+                <option value="3M">Periode: 3 Bulan (Triwulan)</option>
+                <option value="6M">Periode: 6 Bulan (Semester)</option>
+                <option value="1Y">Periode: 1 Tahun Terakhir</option>
+                <option value="ALL" selected>Periode: Semua Waktu</option>
+              </select>
+              <select id="recapStatusFilter" class="form-select form-select-sm w-auto" onchange="renderJournalistRecapTable(true)">
+                <option value="Disetujui">Hitung: Hanya Terpublikasi</option>
+                <option value="ALL">Hitung: Semua Naskah Masuk</option>
+              </select>
+              <input type="text" id="searchJournalistRecap" class="form-control form-control-sm w-auto" placeholder="Cari nama jurnalis..." oninput="renderJournalistRecapTable(true)">
+            </div>
+          </div>
+
+          <!-- TOP PAGINATION VIEW -->
+          <div class="top-pagination-bar">
+            <div class="d-flex align-items-center gap-2">
+              <span class="small text-muted fw-semibold">Tampilkan:</span>
+              <select id="limitJournalistRecap" class="form-select form-select-sm w-auto" onchange="renderJournalistRecapTable(true)">
+                <option value="10">10</option>
+                <option value="25">25</option>
+                <option value="50">50</option>
+              </select>
+              <span class="small text-muted" id="infoJournalistRecap">Menampilkan 0-0 dari 0</span>
+            </div>
+            <ul class="pagination pagination-sm mb-0" id="pagJournalistRecap"></ul>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table table-hover align-middle">
+              <thead>
+                <tr>
+                  <th style="width: 70px;">Peringkat</th>
+                  <th>Nama Jurnalis / Kontributor</th>
+                  <th class="text-center">Jumlah Tulisan</th>
+                  <th class="text-center">Total Views</th>
+                  <th>Daftar Judul Tulisan / Berita</th>
+                  <th style="width: 220px;">Apresiasi Digital</th>
+                </tr>
+              </thead>
+              <tbody id="tblJournalistRecapBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 4. MENU TULIS / EDIT POSTINGAN ALA BLOGGER -->
         <div id="adminPublishTab" class="tab-content-admin d-none">
           <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
             <div>
               <h4 class="editorial-serif fw-bold mb-1" id="adminFormHeading"><i class="bi bi-pencil-square text-warning me-2"></i>Postingan Baru (Editor Redaksi)</h4>
-              <p class="text-muted small mb-0">Kelola konten tulisan, label klasifikasi, ringkasan, dan pengaturan komentar seperti Blogger.</p>
+              <p class="text-muted small mb-0">Kelola konten tulisan, label klasifikasi, ringkasan, dan pengaturan komentar.</p>
             </div>
             <button type="button" id="btnCancelAdminEdit" onclick="resetAdminNewsForm()" class="btn btn-outline-secondary btn-sm d-none">
               <i class="bi bi-x-circle me-1"></i> Batal Edit & Buat Baru
@@ -1106,14 +1205,12 @@
           <form id="adminNewsForm">
             <input type="hidden" id="adminEditBeritaId" value="">
             <div class="row g-4">
-              <!-- KOLOM KIRI: AREA PENULISAN UTAMA -->
               <div class="col-lg-8">
                 <div class="card card-editorial p-4">
                   <div class="mb-3">
                     <input type="text" id="adminNewsJudul" class="form-control form-control-lg fw-bold" placeholder="Judul Postingan..." required>
                   </div>
 
-                  <!-- BLOGGER FORMATTING TOOLBAR -->
                   <div class="blogger-toolbar">
                     <button type="button" class="blogger-tool-btn fw-bold" onclick="insertEditorTag('adminNewsIsi', '<b>', '</b>')" title="Tebal (Bold)">B</button>
                     <button type="button" class="blogger-tool-btn fst-italic" onclick="insertEditorTag('adminNewsIsi', '<i>', '</i>')" title="Miring (Italic)">I</button>
@@ -1127,7 +1224,6 @@
 
                   <textarea id="adminNewsIsi" class="form-control blogger-textarea mb-3" rows="13" placeholder="Tulis isi artikel, berita, atau opini di sini..." oninput="updateWordCount('adminNewsIsi', 'adminWordCounter')" required></textarea>
 
-                  <!-- UPLOAD GAMBAR UTAMA -->
                   <div>
                     <label class="form-label small fw-bold"><i class="bi bi-image text-warning me-1"></i> Gambar Utama Postingan</label>
                     <input type="file" id="adminNewsGambar" class="form-control form-control-sm" accept="image/*" onchange="previewUploadImage(this, 'adminUploadPreviewWrap', 'adminUploadPreviewImg')">
@@ -1139,12 +1235,10 @@
                 </div>
               </div>
 
-              <!-- KOLOM KANAN: SETELAN POSTINGAN ALA BLOGGER -->
               <div class="col-lg-4">
                 <div class="card card-editorial p-4">
                   <h6 class="fw-bold mb-3 pb-2 border-bottom"><i class="bi bi-gear-fill text-warning me-2"></i>Setelan Postingan</h6>
 
-                  <!-- 1. KLASIFIKASI / LABEL -->
                   <div class="blogger-sidebar-card mb-3">
                     <label class="form-label small fw-bold mb-1"><i class="bi bi-tags-fill text-warning me-1"></i> Label / Klasifikasi</label>
                     <select id="adminNewsKategoriSelect" class="form-select form-select-sm mb-2" onchange="document.getElementById('adminNewsKategori').value = this.value">
@@ -1160,7 +1254,6 @@
                     <small class="text-muted" style="font-size: 0.72rem;">Pilih dari daftar atau ketik label klasifikasi baru.</small>
                   </div>
 
-                  <!-- 2. DIPUBLIKASIKAN PADA & PENULIS -->
                   <div class="blogger-sidebar-card mb-3">
                     <label class="form-label small fw-bold mb-1"><i class="bi bi-calendar-event text-warning me-1"></i> Tanggal Publikasi</label>
                     <input type="date" id="adminNewsTanggal" class="form-control form-control-sm mb-2" required>
@@ -1169,13 +1262,11 @@
                     <input type="text" id="adminNewsPenulis" class="form-control form-control-sm" placeholder="Dewan Redaksi JSIT">
                   </div>
 
-                  <!-- 3. DESKRIPSI PENELUSURAN / RINGKASAN -->
                   <div class="blogger-sidebar-card mb-3">
                     <label class="form-label small fw-bold mb-1"><i class="bi bi-search text-warning me-1"></i> Deskripsi Penelusuran (Excerpt)</label>
                     <textarea id="adminNewsRingkasan" class="form-control form-control-sm" rows="2" placeholder="Ringkasan singkat artikel untuk cuplikan kartu & SEO..."></textarea>
                   </div>
 
-                  <!-- 4. OPSI KOMENTAR PEMBACA -->
                   <div class="blogger-sidebar-card mb-3">
                     <label class="form-label small fw-bold mb-2"><i class="bi bi-chat-dots-fill text-warning me-1"></i> Opsi Komentar Pembaca</label>
                     <div class="form-check mb-1">
@@ -1188,7 +1279,6 @@
                     </div>
                   </div>
 
-                  <!-- 5. STATUS RILIS -->
                   <div class="mb-4">
                     <label class="form-label small fw-bold mb-1">Status Tayang</label>
                     <select id="adminNewsStatus" class="form-select form-select-sm border-warning fw-semibold">
@@ -1207,14 +1297,13 @@
           </form>
         </div>
 
-        <!-- 4. MENU ANTREAN MODERASI (DENGAN TOP PAGINATION) -->
+        <!-- 5. MENU ANTREAN MODERASI -->
         <div id="modTab" class="tab-content-admin d-none card card-editorial p-4">
           <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
             <h5 class="fw-bold mb-0"><i class="bi bi-hourglass-split text-warning me-2"></i>Antrean Moderasi Naskah</h5>
             <input type="text" id="searchAdminMod" class="form-control form-control-sm w-auto" placeholder="Cari penulis atau judul..." oninput="renderAdminModTable(true)">
           </div>
 
-          <!-- TOP PAGINATION VIEW -->
           <div class="top-pagination-bar">
             <div class="d-flex align-items-center gap-2">
               <span class="small text-muted fw-semibold">Tampilkan:</span>
@@ -1238,7 +1327,7 @@
           </div>
         </div>
 
-        <!-- 5. MENU SEMUA PUBLIKASI & SORTIR/EDIT LABEL (DENGAN TOP PAGINATION) -->
+        <!-- 6. MENU SEMUA PUBLIKASI & SORTIR/EDIT LABEL -->
         <div id="allNewsTab" class="tab-content-admin d-none card card-editorial p-4">
           <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
             <div>
@@ -1265,7 +1354,6 @@
             </div>
           </div>
 
-          <!-- TOP PAGINATION VIEW -->
           <div class="top-pagination-bar">
             <div class="d-flex align-items-center gap-2">
               <span class="small text-muted fw-semibold">Tampilkan:</span>
@@ -1296,7 +1384,7 @@
           </div>
         </div>
 
-        <!-- 6. MENU KELOLA JURNALIS (DENGAN TOP PAGINATION) -->
+        <!-- 7. MENU KELOLA JURNALIS -->
         <div id="usersTab" class="tab-content-admin d-none card card-editorial p-4">
           <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
             <h5 class="fw-bold mb-0"><i class="bi bi-people-fill text-warning me-2"></i>Manajemen Jurnalis & Hak Akses</h5>
@@ -1310,7 +1398,6 @@
             </div>
           </div>
 
-          <!-- TOP PAGINATION VIEW -->
           <div class="top-pagination-bar">
             <div class="d-flex align-items-center gap-2">
               <span class="small text-muted fw-semibold">Tampilkan:</span>
@@ -1334,13 +1421,14 @@
           </div>
         </div>
 
-        <!-- 7. MENU PENGATURAN PORTAL -->
+        <!-- 8. MENU PENGATURAN PORTAL & TOPBAR LINKS (DIPERBARUI v5.0) -->
         <div id="settingsTab" class="tab-content-admin d-none">
           <div class="row g-4">
-            <div class="col-md-6">
+            <!-- PENGUMUMAN & TAGLINE -->
+            <div class="col-lg-6">
               <div class="card card-editorial p-4 h-100">
                 <h5 class="fw-bold mb-2"><i class="bi bi-megaphone text-warning me-2"></i>Pengumuman & Identitas Portal</h5>
-                <p class="text-muted small mb-3">Tampilkan bilah pengumuman khusus di bagian atas portal utama untuk informasi penting.</p>
+                <p class="text-muted small mb-3">Tampilkan bilah pengumuman khusus di bagian atas portal utama.</p>
                 <div class="mb-3">
                   <label class="form-label small fw-bold">Tagline Header Portal</label>
                   <input type="text" id="inputPortalTagline" class="form-control" placeholder="PORTAL REDAKSI & PERS">
@@ -1349,26 +1437,54 @@
                   <label class="form-label small fw-bold">Teks Pengumuman Khusus</label>
                   <textarea id="inputAnnouncementText" class="form-control" rows="3" placeholder="Contoh: Rapat Kerja Wilayah JSIT Lampung akan dilaksanakan pada..."></textarea>
                 </div>
-                <div class="form-check form-switch mb-4">
+                <div class="form-check form-switch mb-3">
                   <input class="form-check-input" type="checkbox" id="switchAnnouncementActive">
                   <label class="form-check-label fw-semibold" for="switchAnnouncementActive">Tampilkan Banner Pengumuman di Portal Utama</label>
                 </div>
-                <button type="button" id="btnSavePortalSettings" onclick="handleSavePortalSettings()" class="btn btn-warning fw-bold">
-                  <i class="bi bi-check-circle me-1"></i> Simpan Pengaturan Portal
-                </button>
+
+                <hr class="my-3">
+                <h6 class="fw-bold mb-2"><i class="bi bi-whatsapp text-success me-2"></i>Nomor WhatsApp Narahubung Redaksi</h6>
+                <div class="input-group">
+                  <span class="input-group-text">+</span>
+                  <input type="text" id="inputAdminPhone" class="form-control" placeholder="6281234567890">
+                  <button type="button" id="btnSaveContact" onclick="handleSaveContact()" class="btn btn-dark fw-bold">Simpan WA</button>
+                </div>
               </div>
             </div>
 
-            <div class="col-md-6">
+            <!-- PENGATURAN LINK TOPBAR (LOKASI, EMAIL, SOSMED) -->
+            <div class="col-lg-6">
               <div class="card card-editorial p-4 h-100">
-                <h5 class="fw-bold mb-2"><i class="bi bi-whatsapp text-success me-2"></i>Nomor WhatsApp Narahubung Redaksi</h5>
-                <p class="text-muted small mb-3">Nomor ini digunakan untuk tombol konfirmasi otomatis setelah jurnalis mengirim berita.</p>
-                <div class="input-group mb-3">
-                  <span class="input-group-text">+</span>
-                  <input type="text" id="inputAdminPhone" class="form-control" placeholder="6281234567890">
+                <h5 class="fw-bold mb-2"><i class="bi bi-link-45deg text-warning me-2"></i>Pengaturan Tautan Topbar Portal Utama</h5>
+                <p class="text-muted small mb-3">Atur tautan tujuan saat pengunjung mengklik ikon lokasi, email, dan media sosial di bagian paling atas portal publik.</p>
+                
+                <div class="mb-3">
+                  <label class="form-label small fw-bold"><i class="bi bi-geo-alt-fill text-danger me-1"></i> Link Google Maps Sekretariat (Lokasi)</label>
+                  <input type="url" id="inputTopbarLocation" class="form-control form-control-sm" placeholder="https://maps.google.com/...">
                 </div>
-                <button type="button" id="btnSaveContact" onclick="handleSaveContact()" class="btn btn-dark fw-bold">
-                  <i class="bi bi-floppy me-1"></i> Simpan Nomor WA
+
+                <div class="mb-3">
+                  <label class="form-label small fw-bold"><i class="bi bi-envelope-fill text-primary me-1"></i> Alamat Email Redaksi</label>
+                  <input type="email" id="inputTopbarEmail" class="form-control form-control-sm" placeholder="sekretariat@jsit.or.id">
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label small fw-bold"><i class="bi bi-instagram text-danger me-1"></i> Link Instagram Resmi</label>
+                  <input type="url" id="inputTopbarIg" class="form-control form-control-sm" placeholder="https://instagram.com/akun_anda">
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label small fw-bold"><i class="bi bi-youtube text-danger me-1"></i> Link Kanal YouTube</label>
+                  <input type="url" id="inputTopbarYt" class="form-control form-control-sm" placeholder="https://youtube.com/@kanal_anda">
+                </div>
+
+                <div class="mb-4">
+                  <label class="form-label small fw-bold"><i class="bi bi-tiktok text-dark me-1"></i> Link Akun TikTok</label>
+                  <input type="url" id="inputTopbarTt" class="form-control form-control-sm" placeholder="https://tiktok.com/@akun_anda">
+                </div>
+
+                <button type="button" id="btnSavePortalSettings" onclick="handleSavePortalSettings()" class="btn btn-warning fw-bold w-100 py-2 shadow-sm">
+                  <i class="bi bi-check-circle-fill me-1"></i> Simpan Semua Pengaturan Portal & Topbar
                 </button>
               </div>
             </div>
@@ -1384,8 +1500,10 @@
     <i class="bi bi-whatsapp"></i>
   </a>
 
-  <!-- FOOTER -->
-  <footer class="public-footer py-5">
+  <!-- ============================================================
+       FOOTER PORTAL PUBLIK (OTOMATIS DISEMBUNYIKAN SAAT DI PORTAL ADMIN)
+       ============================================================ -->
+  <footer class="public-footer py-5" id="publicChromeFooter">
     <div class="container-xl">
       <div class="row g-4">
         <div class="col-lg-5">
@@ -1406,7 +1524,7 @@
         <div class="col-6 col-lg-4">
           <h6 class="fw-bold text-white mb-3">Sekretariat Redaksi</h6>
           <p class="small text-secondary mb-1"><i class="bi bi-geo-alt-fill text-warning me-2"></i>Bandar Lampung, Lampung, Indonesia</p>
-          <p class="small text-secondary mb-3"><i class="bi bi-envelope-fill text-warning me-2"></i>sekretariat@jsit.or.id</p>
+          <p class="small text-secondary mb-3"><i class="bi bi-envelope-fill text-warning me-2"></i><span id="footerEmailDisplay">sekretariat@jsit.or.id</span></p>
           <button onclick="handleLoginIconClick()" class="btn btn-outline-warning btn-sm rounded-pill px-3">
             <i class="bi bi-pen me-1"></i> Ruang Redaksi
           </button>
@@ -1415,7 +1533,7 @@
       <hr class="border-secondary my-4">
       <div class="d-flex flex-wrap justify-content-between align-items-center small text-secondary">
         <span>&copy; 2026 Portal Berita & Pers JSIT Lampung.</span>
-        <span>Ditenagai oleh Sistem Redaksi Digital v4.0</span>
+        <span>Ditenagai oleh Sistem Redaksi Digital v5.0</span>
       </div>
     </div>
   </footer>
@@ -1445,7 +1563,8 @@
     const adminPageState = {
       mod: 1,
       allNews: 1,
-      users: 1
+      users: 1,
+      recap: 1
     };
 
     // 1. GLOBAL SCROLL PROGRESS BAR
@@ -1515,7 +1634,6 @@
       document.querySelectorAll('.tab-content-admin').forEach(tab => tab.classList.add('d-none'));
       const target = document.getElementById(tabId);
       if (target) target.classList.remove('d-none');
-      // Tutup drawer mobile otomatis setelah klik menu
       document.getElementById('adminLeftSidebar').classList.remove('mobile-open');
     }
 
@@ -1589,7 +1707,7 @@
       });
     }
 
-    // 8. FETCH BERITA PUBLIK
+    // 8. FETCH BERITA PUBLIK & TERAPKAN LINK TOPBAR
     async function fetchPortalNews() {
       updateBookmarkBadge();
       const cachedData = sessionStorage.getItem('jsit_public_news');
@@ -1604,7 +1722,7 @@
         const newsList = Array.isArray(res) ? res : (res.news || []);
         if (res.adminPhone) currentAdminPhone = res.adminPhone;
         
-        if (newsList.length > 0) {
+        if (newsList.length > 0 || res.settings) {
           const payload = { news: newsList, adminPhone: currentAdminPhone, settings: res.settings };
           sessionStorage.setItem('jsit_public_news', JSON.stringify(payload));
           applyPublicNewsData(payload);
@@ -1617,7 +1735,7 @@
     }
 
     function applyPublicNewsData(data) {
-      rawPublicNews = data.news;
+      rawPublicNews = data.news || [];
       publicNewsCache = [...rawPublicNews];
       
       if (data.settings) {
@@ -1629,12 +1747,28 @@
         } else {
           annBar.classList.add('d-none');
         }
+
+        // Terapkan Link Topbar (Lokasi, Email, Sosmed)
+        if (data.settings.locationUrl) document.getElementById('topbarLocationLink').href = data.settings.locationUrl;
+        if (data.settings.emailAddress) {
+          document.getElementById('topbarEmailLink').href = `mailto:${data.settings.emailAddress}`;
+          document.getElementById('topbarEmailLabel').innerText = data.settings.emailAddress;
+          const footerEmail = document.getElementById('footerEmailDisplay');
+          if (footerEmail) footerEmail.innerText = data.settings.emailAddress;
+        }
+        if (data.settings.instagramUrl) document.getElementById('topbarIgLink').href = data.settings.instagramUrl;
+        if (data.settings.youtubeUrl) document.getElementById('topbarYtLink').href = data.settings.youtubeUrl;
+        if (data.settings.tiktokUrl) document.getElementById('topbarTtLink').href = data.settings.tiktokUrl;
       }
 
-      renderTicker(publicNewsCache);
-      renderHeroSlider(publicNewsCache.slice(0, 4));
-      renderTrendingTop5(rawPublicNews);
-      handlePublicSearch();
+      if (publicNewsCache.length > 0) {
+        renderTicker(publicNewsCache);
+        renderHeroSlider(publicNewsCache.slice(0, 4));
+        renderTrendingTop5(rawPublicNews);
+        handlePublicSearch();
+      } else {
+        renderFallbackData();
+      }
     }
 
     function renderTrendingTop5(allNews) {
@@ -2020,7 +2154,7 @@
       return await response.json();
     }
 
-    // 11. AUTENTIKASI & NAVIGASI
+    // 11. AUTENTIKASI & KONTROL VISIBILITAS CHROME PUBLIK VS ADMIN
     window.onload = function() {
       fetchPortalNews();
       const saved = localStorage.getItem('portalUser');
@@ -2030,9 +2164,22 @@
       }
     };
 
+    function setPublicChromeVisibility(isVisible) {
+      const header = document.getElementById('publicChromeHeader');
+      const footer = document.getElementById('publicChromeFooter');
+      if (isVisible) {
+        header.classList.remove('d-none');
+        footer.classList.remove('d-none');
+      } else {
+        header.classList.add('d-none');
+        footer.classList.add('d-none');
+      }
+    }
+
     function handleLoginIconClick() {
       document.getElementById('publicPortalView').classList.add('d-none');
       document.getElementById('portalSystemView').classList.remove('d-none');
+      setPublicChromeVisibility(false);
       window.scrollTo(0, 0);
 
       if (currentUser) {
@@ -2048,6 +2195,7 @@
     function showPublicPortal() {
       document.getElementById('portalSystemView').classList.add('d-none');
       document.getElementById('publicPortalView').classList.remove('d-none');
+      setPublicChromeVisibility(true);
     }
 
     function switchAuth(mode) {
@@ -2141,6 +2289,7 @@
     }
 
     function initPortalDashboard() {
+      setPublicChromeVisibility(false);
       document.getElementById('authSection').classList.add('d-none');
       document.getElementById('waFloatingWidget').classList.remove('d-none');
 
@@ -2361,7 +2510,7 @@
       renderFn(false);
     }
 
-    // 14. FUNGSI ADMIN REDAKSI (DASHBOARD, ANALITIK, BLOGGER EDITOR, KURASI LABEL)
+    // 14. FUNGSI ADMIN REDAKSI
     async function loadAdminData() {
       const data = await callApi("getAdminDashboardData");
       adminNewsCache = data.news || [];
@@ -2374,6 +2523,11 @@
         document.getElementById('inputPortalTagline').value = data.settings.tagline || "PORTAL REDAKSI & PERS";
         document.getElementById('inputAnnouncementText').value = data.settings.announcementText || "";
         document.getElementById('switchAnnouncementActive').checked = Boolean(data.settings.announcementActive);
+        document.getElementById('inputTopbarLocation').value = data.settings.locationUrl || "https://maps.google.com";
+        document.getElementById('inputTopbarEmail').value = data.settings.emailAddress || "sekretariat@jsit.or.id";
+        document.getElementById('inputTopbarIg').value = data.settings.instagramUrl || "https://instagram.com";
+        document.getElementById('inputTopbarYt').value = data.settings.youtubeUrl || "https://youtube.com";
+        document.getElementById('inputTopbarTt').value = data.settings.tiktokUrl || "https://tiktok.com";
       }
 
       // 1) Update Stat Cards Dashboard
@@ -2388,7 +2542,6 @@
       document.getElementById('badgePendingCount').innerText = pending.length;
       document.getElementById('statRejected').innerText = rejected.length;
 
-      // Tabel Aktivitas Terbaru di Dashboard
       document.getElementById('tblDashRecentBody').innerHTML = adminNewsCache.slice(0, 6).map(item => {
         const badgeCls = item.status === 'Disetujui' ? 'bg-success' : (item.status === 'Ditolak' ? 'bg-danger' : 'bg-warning text-dark');
         return `
@@ -2408,11 +2561,9 @@
       const uniqueAuthors = new Set(adminNewsCache.map(n => n.namaPenulis));
       document.getElementById('anaActiveAuthors').innerText = uniqueAuthors.size;
 
-      // Kumpulkan semua label unik (baku + kustom)
       const allLabelsSet = new Set([...DEFAULT_LABELS, ...adminNewsCache.map(n => n.kategori).filter(Boolean)]);
       const allLabels = Array.from(allLabelsSet);
 
-      // Populate Filter Label pada menu Semua Publikasi
       const labelFilterEl = document.getElementById('filterAdminAllLabel');
       labelFilterEl.innerHTML = `<option value="ALL">Semua Label</option>` + allLabels.map(l => `<option value="${l}">${l}</option>`).join('');
 
@@ -2431,7 +2582,6 @@
           </div>`;
       }).join('');
 
-      // Top 5 Artikel Terpopuler
       const top5 = [...adminNewsCache].sort((a, b) => (Number(b.views) || 0) - (Number(a.views) || 0)).slice(0, 5);
       document.getElementById('adminTopArticlesList').innerHTML = top5.length ? top5.map((art, i) => `
         <div class="d-flex justify-content-between align-items-center p-2 border rounded bg-light-subtle">
@@ -2443,7 +2593,6 @@
         </div>
       `).join('') : '<small class="text-muted">Belum ada data artikel.</small>';
 
-      // Kontributor Terproduktif
       const authorCounts = {};
       adminNewsCache.forEach(n => { authorCounts[n.namaPenulis] = (authorCounts[n.namaPenulis] || 0) + 1; });
       const topAuthors = Object.entries(authorCounts).sort((a, b) => b[1] - a[1]).slice(0, 4);
@@ -2455,9 +2604,186 @@
       `).join('');
 
       // 3) Render Tabel-Tabel Admin dengan Top Pagination
+      renderJournalistRecapTable(true);
       renderAdminModTable(true);
       renderAdminAllNewsTable(true);
       renderAdminUsersTable(true);
+    }
+
+    // 15. REKAP JURNALIS & KARTU APRESIASI DIGITAL (BARU v5.0)
+    let currentRecapList = [];
+
+    function getPeriodCutoffDate(periodCode) {
+      const now = new Date();
+      if (periodCode === '1M') return new Date(now.setMonth(now.getMonth() - 1));
+      if (periodCode === '3M') return new Date(now.setMonth(now.getMonth() - 3));
+      if (periodCode === '6M') return new Date(now.setMonth(now.getMonth() - 6));
+      if (periodCode === '1Y') return new Date(now.setFullYear(now.getFullYear() - 1));
+      return null;
+    }
+
+    function getPeriodReadableLabel(periodCode) {
+      const map = {
+        '1M': 'Periode 1 Bulan Terakhir',
+        '3M': 'Periode Triwulan (3 Bulan)',
+        '6M': 'Periode Semester (6 Bulan)',
+        '1Y': 'Periode Tahunan (1 Tahun)',
+        'ALL': 'Sepanjang Masa'
+      };
+      return map[periodCode] || 'Periode Redaksi';
+    }
+
+    function renderJournalistRecapTable(resetPage = false) {
+      if (resetPage) adminPageState.recap = 1;
+      const periodCode = document.getElementById('recapPeriodFilter').value;
+      const statusMode = document.getElementById('recapStatusFilter').value;
+      const q = document.getElementById('searchJournalistRecap').value.toLowerCase();
+      const limit = parseInt(document.getElementById('limitJournalistRecap').value, 10) || 10;
+
+      const cutoff = getPeriodCutoffDate(periodCode);
+
+      // Filter artikel sesuai periode dan status
+      const filteredArticles = adminNewsCache.filter(item => {
+        if (statusMode !== 'ALL' && item.status !== statusMode) return false;
+        if (cutoff) {
+          const itemDateStr = item.tanggalKirim || item.tanggalKegiatan;
+          if (itemDateStr) {
+            const d = new Date(itemDateStr);
+            if (!isNaN(d.getTime()) && d < cutoff) return false;
+          }
+        }
+        return true;
+      });
+
+      // Kelompokkan berdasarkan penulis
+      const grouped = {};
+      filteredArticles.forEach(art => {
+        const authorName = (art.namaPenulis || 'Anonim').trim();
+        if (!grouped[authorName]) {
+          grouped[authorName] = {
+            namaPenulis: authorName,
+            articles: [],
+            totalViews: 0
+          };
+        }
+        grouped[authorName].articles.push(art);
+        grouped[authorName].totalViews += (Number(art.views) || 0);
+      });
+
+      // Konversi ke array & urutkan dari terbanyak ke sedikit
+      let recapArray = Object.values(grouped)
+        .filter(g => !q || g.namaPenulis.toLowerCase().includes(q))
+        .sort((a, b) => b.articles.length - a.articles.length || b.totalViews - a.totalViews);
+
+      currentRecapList = recapArray;
+      const meta = paginateArray(recapArray, 'recap', limit);
+      renderTopPagination('pagJournalistRecap', 'infoJournalistRecap', meta, 'recap', 'renderJournalistRecapTable');
+
+      const tbody = document.getElementById('tblJournalistRecapBody');
+      if (!meta.slice.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="text-center text-muted py-4">Belum ada data kontribusi jurnalis pada periode ini.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = meta.slice.map((j, idx) => {
+        const globalRank = (meta.currentPage - 1) * limit + idx + 1;
+        const rankBadge = globalRank === 1 ? 'bg-warning text-dark' : (globalRank === 2 ? 'bg-secondary text-white' : (globalRank === 3 ? 'bg-danger text-white' : 'bg-light text-dark border'));
+        const articleListHtml = j.articles.map((a, i) => `
+          <div class="small text-truncate" style="max-width: 340px;" title="${a.judul}">
+            <span class="text-warning fw-bold">${i + 1}.</span> ${a.judul} <span class="text-muted">(${a.tanggalKirim || a.tanggalKegiatan})</span>
+          </div>
+        `).join('');
+
+        return `
+          <tr>
+            <td><span class="badge ${rankBadge} fs-6">#${globalRank}</span></td>
+            <td class="fw-bold">${j.namaPenulis}</td>
+            <td class="text-center"><span class="badge bg-primary rounded-pill px-3 py-2 fs-6">${j.articles.length} Tulisan</span></td>
+            <td class="text-center small fw-semibold"><i class="bi bi-eye text-muted me-1"></i>${j.totalViews}</td>
+            <td><div style="max-height: 95px; overflow-y: auto;">${articleListHtml}</div></td>
+            <td>
+              <button onclick="openAppreciationCardModal(${globalRank - 1})" class="btn btn-sm btn-warning fw-bold shadow-sm w-100">
+                <i class="bi bi-award-fill me-1"></i> Kartu & Kirim WA
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openAppreciationCardModal(recapIndex) {
+      const j = currentRecapList[recapIndex];
+      if (!j) return;
+
+      const periodCode = document.getElementById('recapPeriodFilter').value;
+      const periodLabel = getPeriodReadableLabel(periodCode);
+      const count = j.articles.length;
+      const rank = recapIndex + 1;
+
+      const titlesBullet = j.articles.slice(0, 10).map((a, idx) => `${idx + 1}. ${a.judul}`).join('\n');
+      const moreNote = j.articles.length > 10 ? `\n...dan ${j.articles.length - 10} tulisan lainnya.` : '';
+
+      const defaultWaMessage = `Assalamu'alaikum Wr. Wb.\n\n*KARTU APRESIASI JURNALIS & KONTRIBUTOR*\n*DEWAN REDAKSI JSIT LAMPUNG*\n\nSelamat dan Terima Kasih kepada:\n👤 *${j.namaPenulis}*\n🏆 Peringkat Kontributor: *#${rank}*\n📅 Periode: *${periodLabel}*\n✍️ Total Kontribusi: *${count} Tulisan / Berita*\n\nDaftar Publikasi:\n${titlesBullet}${moreNote}\n\nSemoga karya literasi dan dakwah pena ini menjadi amal jariyah serta menginspirasi umat. Terus berkarya!\n\nWassalamu'alaikum Wr. Wb.\n_Dewan Redaksi JSIT Lampung_`;
+
+      Swal.fire({
+        title: '<i class="bi bi-award-fill text-warning me-2"></i>Kartu Apresiasi Digital',
+        html: `
+          <div class="text-start">
+            <!-- KARTU DIGITAL YANG BISA DIUNDUH SEBAGAI GAMBAR -->
+            <div id="digitalAppreciationCard" class="appreciation-card-canvas mb-3">
+              <div class="appreciation-medal"><i class="bi bi-trophy-fill"></i></div>
+              <div class="text-uppercase text-warning fw-bold small" style="letter-spacing: 2px;">Sertifikat Apresiasi Redaksi</div>
+              <h5 class="editorial-serif fw-bold text-white mt-1 mb-2">JSIT WILAYAH LAMPUNG</h5>
+              <p class="small text-light opacity-75 mb-2">Diberikan dengan bangga kepada:</p>
+              <h4 class="editorial-serif fw-bold text-warning mb-2">${j.namaPenulis}</h4>
+              <p class="small text-light mb-3 px-2">
+                Atas dedikasi dan kontribusi aktif dalam mengirimkan <strong>${count} Karya Berita / Artikel</strong> (${periodLabel}) di Portal Berita & Pers JSIT Lampung.
+              </p>
+              <div class="d-flex justify-content-center gap-3 small">
+                <span class="badge bg-warning text-dark px-3 py-2">Peringkat #${rank}</span>
+                <span class="badge bg-light text-dark px-3 py-2">${j.totalViews} Total Pembaca</span>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-end mb-3">
+              <button type="button" onclick="downloadAppreciationCardImage('${j.namaPenulis.replace(/[^a-zA-Z0-9]/g, '_')}')" class="btn btn-sm btn-outline-dark fw-semibold">
+                <i class="bi bi-download me-1"></i> Unduh Kartu Digital (PNG)
+              </button>
+            </div>
+
+            <div class="p-3 bg-light border rounded">
+              <label class="form-label small fw-bold text-dark"><i class="bi bi-whatsapp text-success me-1"></i> Nomor WhatsApp Jurnalis Tujuan (Opsional)</label>
+              <input type="text" id="waTargetJournalistPhone" class="form-control form-control-sm mb-2" placeholder="Contoh: 081234567890 (kosongkan jika ingin pilih kontak di WA)">
+              <label class="form-label small fw-bold text-dark">Pratinjau Pesan Apresiasi WhatsApp:</label>
+              <textarea id="waAppreciationMsgText" class="form-control form-control-sm" rows="6">${defaultWaMessage}</textarea>
+            </div>
+          </div>
+        `,
+        width: '640px',
+        showCancelButton: true,
+        confirmButtonText: '<i class="bi bi-whatsapp me-1"></i> Kirim Apresiasi via WhatsApp',
+        cancelButtonText: 'Tutup',
+        confirmButtonColor: '#25D366'
+      }).then((res) => {
+        if (res.isConfirmed) {
+          let phone = document.getElementById('waTargetJournalistPhone').value.replace(/[^0-9]/g, '');
+          if (phone.startsWith('0')) phone = '62' + phone.slice(1);
+          const text = encodeURIComponent(document.getElementById('waAppreciationMsgText').value);
+          const waUrl = phone ? `https://wa.me/${phone}?text=${text}` : `https://wa.me/?text=${text}`;
+          window.open(waUrl, '_blank');
+        }
+      });
+    }
+
+    function downloadAppreciationCardImage(safeName) {
+      const cardEl = document.getElementById('digitalAppreciationCard');
+      if (!cardEl || typeof html2canvas === 'undefined') return;
+      html2canvas(cardEl, { scale: 2, backgroundColor: null }).then(canvas => {
+        const link = document.createElement('a');
+        link.download = `Kartu_Apresiasi_${safeName}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      });
     }
 
     function renderAdminModTable(resetPage = false) {
@@ -2581,7 +2907,7 @@
       `).join('') : `<tr><td colspan="6" class="text-center text-muted py-4">Tidak ada data pengguna.</td></tr>`;
     }
 
-    // ADMIN DIRECT PUBLISH & EDIT NASKAH (BLOGGER-STYLE)
+    // ADMIN DIRECT PUBLISH & EDIT NASKAH
     function startAdminEditNews(beritaId) {
       const item = adminNewsCache.find(n => n.beritaId === beritaId);
       if (!item) return;
@@ -2791,7 +3117,12 @@
       const settings = {
         tagline: document.getElementById('inputPortalTagline').value.trim(),
         announcementText: document.getElementById('inputAnnouncementText').value.trim(),
-        announcementActive: document.getElementById('switchAnnouncementActive').checked
+        announcementActive: document.getElementById('switchAnnouncementActive').checked,
+        locationUrl: document.getElementById('inputTopbarLocation').value.trim(),
+        emailAddress: document.getElementById('inputTopbarEmail').value.trim(),
+        instagramUrl: document.getElementById('inputTopbarIg').value.trim(),
+        youtubeUrl: document.getElementById('inputTopbarYt').value.trim(),
+        tiktokUrl: document.getElementById('inputTopbarTt').value.trim()
       };
       const res = await callApi("savePortalSettings", { settings });
       btn.disabled = false;

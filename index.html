@@ -15,7 +15,7 @@
   <!-- Preconnect & Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,700;0,900;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   
   <!-- Icons & Bootstrap 5 -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -24,29 +24,29 @@
   
   <style>
     :root {
-      --bg-body: #f1f5f9;
+      --bg-body: #f4f6f9;
       --bg-surface: #ffffff;
       --bg-surface-alt: #f8fafc;
       --text-primary: #0f172a;
-      --text-secondary: #475569;
+      --text-secondary: #334155;
       --text-muted: #64748b;
       --border-subtle: #e2e8f0;
       
       --navy-primary: #0a2540;
       --navy-dark: #051526;
       --gold-accent: #f59e0b;
-      --gold-hover: #d97706;
+      --gold-soft: #fef3c7;
       --emerald: #10b981;
       --crimson: #ef4444;
       --wa-color: #25D366;
       
-      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
-      --shadow-lg: 0 20px 35px -10px rgba(15, 23, 42, 0.15);
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 12px 28px -6px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 22px 40px -12px rgba(15, 23, 42, 0.16);
     }
 
     body.dark-mode {
-      --bg-body: #090e1a;
+      --bg-body: #080d18;
       --bg-surface: #111827;
       --bg-surface-alt: #1e293b;
       --text-primary: #f8fafc;
@@ -55,8 +55,9 @@
       --border-subtle: #1e293b;
       --navy-primary: #061322;
       --navy-dark: #020811;
-      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
-      --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+      --gold-soft: rgba(245, 158, 11, 0.15);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 12px 28px -6px rgba(0, 0, 0, 0.55);
     }
 
     * {
@@ -73,8 +74,20 @@
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    h1, h2, h3, .editorial-font {
-      font-family: 'Merriweather', serif;
+    .editorial-serif {
+      font-family: 'Lora', Georgia, serif;
+    }
+
+    /* TOP GLOBAL SCROLL BAR */
+    #topScrollIndicator {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold-accent), #fbbf24);
+      width: 0%;
+      z-index: 2000;
+      transition: width 0.1s ease-out;
     }
 
     /* TOP BAR */
@@ -82,7 +95,7 @@
       background-color: var(--navy-dark);
       color: #cbd5e1;
       padding: 7px 24px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       border-bottom: 1px solid rgba(255,255,255,0.08);
     }
     .top-bar a {
@@ -94,18 +107,18 @@
 
     /* GLASSMORPHISM NAVBAR */
     .navbar-public {
-      background: rgba(10, 37, 64, 0.95);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(10, 37, 64, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       padding: 12px 24px;
       border-bottom: 3px solid var(--gold-accent);
       position: sticky;
       top: 0;
       z-index: 1030;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.18);
+      box-shadow: 0 6px 24px rgba(0,0,0,0.2);
     }
     body.dark-mode .navbar-public {
-      background: rgba(6, 19, 34, 0.95);
+      background: rgba(6, 19, 34, 0.96);
     }
 
     .brand-logo {
@@ -117,24 +130,24 @@
       cursor: pointer;
     }
     .brand-badge {
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       background: linear-gradient(135deg, var(--gold-accent), #fbbf24);
       color: var(--navy-dark);
-      border-radius: 10px;
+      border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.25rem;
-      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+      font-size: 1.3rem;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.4);
     }
 
     .nav-cat-link {
       color: #e2e8f0;
       text-decoration: none;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
-      padding: 7px 14px;
+      padding: 7px 13px;
       border-radius: 8px;
       transition: all 0.2s;
     }
@@ -143,7 +156,6 @@
       background-color: var(--gold-accent);
     }
 
-    /* ACTION BUTTONS IN NAVBAR */
     .nav-icon-btn {
       width: 38px;
       height: 38px;
@@ -155,6 +167,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      position: relative;
       transition: all 0.2s;
     }
     .nav-icon-btn:hover {
@@ -167,11 +180,26 @@
       border: none;
       font-weight: bold;
     }
-    .nav-icon-btn.gold-btn:hover {
-      background: #fbbf24;
+    .nav-icon-btn.gold-btn:hover { background: #fbbf24; }
+
+    .bookmark-dot {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      background: var(--crimson);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 800;
+      min-width: 17px;
+      height: 17px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
     }
 
-    /* SEARCH BAR EXPANDABLE */
+    /* EXPANDABLE SEARCH */
     .search-wrapper {
       position: relative;
       display: flex;
@@ -191,7 +219,7 @@
     }
     .search-input::placeholder { color: #cbd5e1; }
     .search-wrapper.active .search-input {
-      width: 200px;
+      width: 210px;
       opacity: 1;
       padding: 7px 36px 7px 14px;
     }
@@ -205,7 +233,27 @@
       height: 32px;
     }
 
-    /* TICKER BERITA */
+    /* SPECIAL ANNOUNCEMENT BANNER */
+    .announcement-banner {
+      background: linear-gradient(90deg, #fef3c7, #fde68a);
+      color: #78350f;
+      border: 1px solid #f59e0b;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+    body.dark-mode .announcement-banner {
+      background: rgba(245, 158, 11, 0.15);
+      color: #fbbf24;
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+
+    /* TICKER */
     .ticker-bar {
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
@@ -216,10 +264,10 @@
       align-items: center;
     }
     .ticker-label {
-      background: linear-gradient(135deg, #dc2626, #b91c1c);
+      background: linear-gradient(135deg, #dc2626, #991b1b);
       color: #fff;
-      font-weight: 700;
-      font-size: 0.78rem;
+      font-weight: 800;
+      font-size: 0.75rem;
       letter-spacing: 0.8px;
       padding: 10px 16px;
       white-space: nowrap;
@@ -235,26 +283,26 @@
     }
     .ticker-track {
       display: inline-block;
-      animation: marqueeAnim 32s linear infinite;
+      animation: marqueeAnim 35s linear infinite;
     }
     .ticker-track:hover { animation-play-state: paused; }
     .ticker-track a {
       color: var(--text-primary);
       text-decoration: none;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 500;
       margin-right: 45px;
     }
     .ticker-track a:hover { color: var(--gold-accent); }
     @keyframes marqueeAnim {
-      0% { transform: translateX(40%); }
+      0% { transform: translateX(35%); }
       100% { transform: translateX(-100%); }
     }
 
-    /* HERO SLIDER */
+    /* BENTO HERO & TRENDING SIDEBAR */
     .hero-box {
       position: relative;
-      height: 440px;
+      height: 450px;
       border-radius: 18px;
       overflow: hidden;
       background: var(--navy-dark);
@@ -270,27 +318,22 @@
       transition: opacity 0.7s ease, visibility 0.7s ease;
       cursor: pointer;
     }
-    .hero-slide.active {
-      opacity: 1;
-      visibility: visible;
-    }
+    .hero-slide.active { opacity: 1; visibility: visible; }
     .hero-img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       transition: transform 6s ease;
     }
-    .hero-slide.active .hero-img {
-      transform: scale(1.05);
-    }
+    .hero-slide.active .hero-img { transform: scale(1.05); }
     .hero-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(5, 21, 38, 0.96) 10%, rgba(5, 21, 38, 0.5) 55%, rgba(5, 21, 38, 0.1) 100%);
+      background: linear-gradient(to top, rgba(5, 21, 38, 0.97) 12%, rgba(5, 21, 38, 0.45) 60%, rgba(5, 21, 38, 0.08) 100%);
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      padding: 36px;
+      padding: 32px;
     }
     @media (max-width: 768px) { .hero-overlay { padding: 20px; } }
 
@@ -304,45 +347,89 @@
       text-transform: uppercase;
       letter-spacing: 0.5px;
       width: fit-content;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .hero-title {
       color: #fff;
-      font-size: 1.85rem;
-      font-weight: 900;
-      line-height: 1.3;
-      max-width: 800px;
+      font-family: 'Lora', serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      line-height: 1.32;
       margin-bottom: 10px;
     }
-    @media (max-width: 768px) { .hero-title { font-size: 1.25rem; } }
+    @media (max-width: 768px) { .hero-title { font-size: 1.2rem; } }
 
     .hero-controls {
       position: absolute;
-      bottom: 24px;
-      right: 28px;
+      bottom: 22px;
+      right: 24px;
       z-index: 10;
       display: flex;
       align-items: center;
       gap: 10px;
       background: rgba(15, 23, 42, 0.65);
       backdrop-filter: blur(8px);
-      padding: 7px 14px;
+      padding: 6px 14px;
       border-radius: 30px;
       border: 1px solid rgba(255,255,255,0.15);
     }
     .hero-dot {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: rgba(255,255,255,0.4);
       cursor: pointer;
       transition: all 0.3s;
     }
     .hero-dot.active {
-      width: 24px;
+      width: 22px;
       border-radius: 8px;
       background: var(--gold-accent);
     }
+
+    /* TRENDING SIDEBAR BOX */
+    .trending-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 20px;
+      height: 450px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+    }
+    @media (max-width: 991px) { .trending-panel { height: auto; } }
+
+    .trending-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .trending-item:last-child { border-bottom: none; }
+    .trending-item:hover { transform: translateX(4px); }
+    .trending-rank {
+      font-family: 'Lora', serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--gold-accent);
+      line-height: 1;
+      min-width: 24px;
+    }
+    .trending-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .trending-item:hover .trending-title { color: var(--gold-accent); }
 
     /* NEWS CARDS */
     .news-card {
@@ -377,15 +464,38 @@
       position: absolute;
       top: 12px;
       left: 12px;
-      background: rgba(10, 37, 64, 0.85);
+      background: rgba(10, 37, 64, 0.88);
       backdrop-filter: blur(4px);
       color: var(--gold-accent);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 6px;
       text-transform: uppercase;
+      letter-spacing: 0.4px;
     }
+    .card-bookmark-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(15, 23, 42, 0.65);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      transition: all 0.2s;
+      z-index: 5;
+    }
+    .card-bookmark-btn:hover, .card-bookmark-btn.saved {
+      background: var(--gold-accent);
+      color: var(--navy-dark);
+    }
+
     .news-body {
       padding: 18px;
       flex: 1;
@@ -393,7 +503,8 @@
       flex-direction: column;
     }
     .news-title {
-      font-size: 1.05rem;
+      font-family: 'Lora', serif;
+      font-size: 1.08rem;
       font-weight: 700;
       line-height: 1.45;
       color: var(--text-primary);
@@ -406,7 +517,7 @@
     .news-excerpt {
       font-size: 0.85rem;
       color: var(--text-muted);
-      line-height: 1.6;
+      line-height: 1.62;
       display: -webkit-box;
       -webkit-line-clamp: 3;
       -webkit-box-orient: vertical;
@@ -420,11 +531,11 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--text-muted);
     }
 
-    /* SKELETON SHIMMER LOADING */
+    /* SKELETON SHIMMER */
     .skeleton {
       background: linear-gradient(90deg, var(--border-subtle) 25%, var(--bg-surface-alt) 50%, var(--border-subtle) 75%);
       background-size: 200% 100%;
@@ -436,7 +547,7 @@
       100% { background-position: -200% 0; }
     }
 
-    /* DASHBOARD & CARDS */
+    /* DASHBOARD & FORMS */
     .card-editorial {
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
@@ -467,7 +578,7 @@
       background-color: var(--bg-surface-alt);
       color: var(--text-secondary);
       border-bottom-color: var(--border-subtle);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
@@ -490,7 +601,7 @@
       position: sticky;
       top: 0;
       height: 4px;
-      background: var(--border-subtle);
+      background: #e2e8f0;
       width: 100%;
       z-index: 20;
     }
@@ -542,6 +653,9 @@
 </head>
 <body>
 
+  <!-- TOP READING PROGRESS BAR -->
+  <div id="topScrollIndicator"></div>
+
   <!-- TOP BAR -->
   <div class="top-bar d-flex justify-content-between align-items-center">
     <div class="d-flex align-items-center gap-3">
@@ -566,7 +680,7 @@
         </div>
         <div>
           <div class="fw-bold fs-5 lh-1 text-white">JSIT Lampung</div>
-          <small class="text-warning fw-semibold" style="font-size: 0.72rem; letter-spacing: 1px;">PORTAL REDAKSI & PERS</small>
+          <small class="text-warning fw-semibold" id="portalTaglineText" style="font-size: 0.7rem; letter-spacing: 1px;">PORTAL REDAKSI & PERS</small>
         </div>
       </div>
 
@@ -590,14 +704,23 @@
           </button>
         </div>
 
-        <button class="nav-icon-btn gold-btn" id="loginPortalBtn" title="Portal Jurnalis / Redaksi" onclick="handleLoginIconClick()">
+        <!-- BOOKMARK / BACAAN TERSIMPAN -->
+        <button class="nav-icon-btn" onclick="showSavedBookmarksModal()" title="Artikel Tersimpan (Baca Nanti)">
+          <i class="fa-solid fa-bookmark"></i>
+          <span class="bookmark-dot d-none" id="bookmarkCounterBadge">0</span>
+        </button>
+
+        <!-- LOGIN / RUANG REDAKSI -->
+        <button class="nav-icon-btn gold-btn" id="loginPortalBtn" title="Ruang Redaksi / Admin" onclick="handleLoginIconClick()">
           <i class="fa-solid fa-user-pen" id="loginIconSymbol"></i>
         </button>
 
+        <!-- DARK / LIGHT MODE -->
         <button class="nav-icon-btn" id="theme-toggle" title="Ganti Mode Gelap/Terang">
           <i class="fa-solid fa-moon" id="theme-icon"></i>
         </button>
 
+        <!-- MOBILE DRAWER -->
         <button class="nav-icon-btn d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#mobileNav" title="Menu">
           <i class="fa-solid fa-bars"></i>
         </button>
@@ -626,6 +749,12 @@
 
   <!-- ================= 1. HALAMAN PORTAL BERITA PUBLIK ================= -->
   <main id="publicPortalView" class="container-xl my-4">
+    <!-- PENGUMUMAN KHUSUS ADMIN (JIKA DIAKTIFKAN) -->
+    <div id="portalAnnouncementBar" class="announcement-banner mb-3 d-none">
+      <span class="badge bg-danger text-white">INFO REDAKSI</span>
+      <span id="portalAnnouncementContent" class="flex-1"></span>
+    </div>
+
     <!-- BREAKING NEWS TICKER -->
     <div class="ticker-bar mb-4">
       <div class="ticker-label">
@@ -638,17 +767,33 @@
       </div>
     </div>
 
-    <!-- HERO HEADLINE SLIDER -->
-    <section class="hero-box mb-5" id="heroSection">
-      <div id="slideWrapper" class="w-100 h-100">
-        <!-- Skeleton awal -->
-        <div class="w-100 h-100 skeleton"></div>
+    <!-- BENTO HERO SECTION: HEADLINE SLIDER (KIRI) + TRENDING TOP 5 (KANAN) -->
+    <section class="row g-4 mb-5" id="heroSection">
+      <div class="col-lg-8">
+        <div class="hero-box">
+          <div id="slideWrapper" class="w-100 h-100">
+            <div class="w-100 h-100 skeleton"></div>
+          </div>
+          <div class="hero-controls">
+            <button class="btn btn-sm text-white p-0 border-0" id="pauseBtn" title="Jeda/Putar">
+              <i class="fa-solid fa-pause"></i>
+            </button>
+            <div class="d-flex gap-2" id="dotsContainer"></div>
+          </div>
+        </div>
       </div>
-      <div class="hero-controls">
-        <button class="btn btn-sm text-white p-0 border-0" id="pauseBtn" title="Jeda/Putar">
-          <i class="fa-solid fa-pause"></i>
-        </button>
-        <div class="d-flex gap-2" id="dotsContainer"></div>
+      <div class="col-lg-4">
+        <div class="trending-panel">
+          <div class="d-flex align-items-center justify-content-between pb-2 mb-2 border-bottom">
+            <h6 class="fw-bold mb-0 text-uppercase tracking-wide"><i class="fa-solid fa-fire text-danger me-2"></i>Terpopuler Minggu Ini</h6>
+            <span class="badge bg-warning-subtle text-warning">TOP 5</span>
+          </div>
+          <div id="trendingListContainer" class="flex-1 overflow-auto">
+            <div class="skeleton mb-2" style="height: 55px;"></div>
+            <div class="skeleton mb-2" style="height: 55px;"></div>
+            <div class="skeleton mb-2" style="height: 55px;"></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -656,20 +801,19 @@
     <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 pb-2 border-bottom">
       <div class="d-flex align-items-center gap-2">
         <div style="width: 5px; height: 28px; background: var(--gold-accent); border-radius: 4px;"></div>
-        <h3 class="mb-0 fw-bold" id="publicCategoryTitle">Berita Terkini</h3>
+        <h3 class="editorial-serif mb-0 fw-bold" id="publicCategoryTitle">Kabar Terbaru</h3>
       </div>
       <div class="d-flex align-items-center gap-2 mt-2 mt-sm-0">
-        <span class="small text-muted" id="newsCountBadge">0 Artikel</span>
+        <span class="badge bg-secondary-subtle text-secondary" id="newsCountBadge">0 Artikel</span>
         <select id="publicSortSelect" class="form-select form-select-sm w-auto" onchange="handlePublicSearch()">
-          <option value="newest">Terbaru</option>
-          <option value="popular">Terpopuler (Views)</option>
+          <option value="newest">Urutkan: Terbaru</option>
+          <option value="popular">Urutkan: Terpopuler</option>
         </select>
       </div>
     </div>
 
     <!-- GRID ARTIKEL BERITA -->
     <div class="row g-4 mb-5" id="newsGrid">
-      <!-- Skeleton Cards -->
       <div class="col-md-6 col-lg-4"><div class="news-card p-3"><div class="skeleton mb-3" style="height:180px;"></div><div class="skeleton mb-2" style="height:20px; width:80%;"></div><div class="skeleton" style="height:60px;"></div></div></div>
       <div class="col-md-6 col-lg-4"><div class="news-card p-3"><div class="skeleton mb-3" style="height:180px;"></div><div class="skeleton mb-2" style="height:20px; width:80%;"></div><div class="skeleton" style="height:60px;"></div></div></div>
       <div class="col-md-6 col-lg-4"><div class="news-card p-3"><div class="skeleton mb-3" style="height:180px;"></div><div class="skeleton mb-2" style="height:20px; width:80%;"></div><div class="skeleton" style="height:60px;"></div></div></div>
@@ -682,7 +826,7 @@
     <div class="bg-dark text-white py-2 border-bottom border-warning mb-4">
       <div class="container-xl d-flex flex-wrap justify-content-between align-items-center gap-2">
         <div class="d-flex align-items-center gap-2">
-          <span class="badge bg-warning text-dark"><i class="bi bi-shield-lock-fill me-1"></i>RUANG REDAKSI</span>
+          <span class="badge bg-warning text-dark"><i class="bi bi-shield-lock-fill me-1"></i>MEJA REDAKSI</span>
           <span id="navUserInfo" class="small text-light">Status: Tamu</span>
         </div>
         <div class="d-flex gap-2">
@@ -703,13 +847,13 @@
           <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-warning-subtle text-warning mb-2" style="width:60px; height:60px; font-size:1.75rem;">
             <i class="bi bi-newspaper"></i>
           </div>
-          <h3 class="fw-bold mb-1">Meja Redaksi JSIT</h3>
-          <p class="text-muted small">Masuk untuk mengirimkan liputan berita, opini, atau moderasi naskah.</p>
+          <h3 class="editorial-serif fw-bold mb-1">Ruang Redaksi JSIT</h3>
+          <p class="text-muted small">Masuk untuk menulis, menyunting, dan menerbitkan berita.</p>
         </div>
 
         <!-- LOGIN CARD -->
         <div id="loginBox" class="card card-editorial p-4 p-md-5">
-          <h5 class="fw-bold mb-3 text-center">Masuk Akun Jurnalis</h5>
+          <h5 class="fw-bold mb-3 text-center">Masuk Akun Jurnalis / Admin</h5>
           <div class="mb-3">
             <label class="form-label small fw-bold">Email Terdaftar</label>
             <input type="email" id="loginEmail" class="form-control" placeholder="nama@organisasi.or.id">
@@ -719,7 +863,7 @@
             <input type="password" id="loginPassword" class="form-control" placeholder="••••••••" onkeypress="if(event.key==='Enter') handleLogin()">
           </div>
           <button type="button" id="btnLogin" onclick="handleLogin()" class="btn btn-warning fw-bold w-100 py-2 shadow-sm">
-            <i class="bi bi-box-arrow-in-right me-1"></i> Masuk ke Ruang Redaksi
+            <i class="bi bi-box-arrow-in-right me-1"></i> Masuk Sekarang
           </button>
           <div class="text-center mt-4 pt-3 border-top">
             <small class="text-muted">Belum punya akun kontributor? <a href="javascript:void(0)" onclick="switchAuth('register')" class="fw-bold text-warning text-decoration-none">Daftar Sekarang</a></small>
@@ -762,7 +906,7 @@
           <li class="nav-item"><a class="nav-link" href="javascript:void(0)" onclick="switchUserTab(event, 'profilTab')"><i class="bi bi-person-gear me-1"></i> Profil Jurnalis</a></li>
         </ul>
 
-        <!-- TAB 1: FORM KIRIM / EDIT BERITA -->
+        <!-- TAB 1: FORM KIRIM / EDIT BERITA USER -->
         <div id="kirimTab" class="tab-content-user card card-editorial p-4 p-md-5">
           <div class="d-flex justify-content-between align-items-center mb-3">
             <div>
@@ -776,9 +920,6 @@
           
           <form id="newsForm">
             <input type="hidden" id="editBeritaId" value="">
-            <input type="hidden" id="formUserId">
-            <input type="hidden" id="formPenulis">
-            
             <div class="mb-3">
               <label class="form-label fw-semibold">Judul Berita / Artikel</label>
               <input type="text" id="newsJudul" class="form-control form-control-lg" placeholder="Masukkan judul berita yang menarik & informatif..." required>
@@ -808,12 +949,12 @@
                 <label class="form-label fw-semibold">Isi Naskah Lengkap</label>
                 <small class="text-muted" id="wordCounter">0 kata</small>
               </div>
-              <textarea id="newsIsi" class="form-control" rows="8" placeholder="Tuliskan isi berita secara lengkap (5W + 1H)..." oninput="updateWordCount()" required></textarea>
+              <textarea id="newsIsi" class="form-control" rows="8" placeholder="Tuliskan isi berita secara lengkap (5W + 1H)..." oninput="updateWordCount('newsIsi', 'wordCounter')" required></textarea>
             </div>
             
             <div class="mb-4">
               <label class="form-label fw-semibold">Foto Liputan Utama</label>
-              <input type="file" id="newsGambar" class="form-control" accept="image/*" onchange="previewUploadImage(this)">
+              <input type="file" id="newsGambar" class="form-control" accept="image/*" onchange="previewUploadImage(this, 'uploadPreviewWrap', 'uploadPreviewImg')">
               <div id="uploadPreviewWrap" class="mt-2 d-none">
                 <img id="uploadPreviewImg" src="" class="rounded border" style="max-height: 160px;">
                 <small class="d-block text-success mt-1"><i class="bi bi-check-circle"></i> Siap diunggah (Kompresi otomatis aktif)</small>
@@ -878,24 +1019,25 @@
         </div>
       </div>
 
-      <!-- === DASHBOARD DEWAN REDAKSI (ADMIN) === -->
+      <!-- === DASHBOARD DEWAN REDAKSI (ADMIN FULL POWER) === -->
       <div id="adminDashboard" class="d-none">
         <ul class="nav nav-pills mb-4 gap-2" id="adminTabs">
-          <li class="nav-item"><a class="nav-link active" href="javascript:void(0)" onclick="switchAdminTab(event, 'dashTab')"><i class="bi bi-speedometer2 me-1"></i> Ringkasan & Statistik</a></li>
+          <li class="nav-item"><a class="nav-link active" href="javascript:void(0)" onclick="switchAdminTab(event, 'dashTab')"><i class="bi bi-speedometer2 me-1"></i> Dashboard & Analitik</a></li>
+          <li class="nav-item"><a class="nav-link" href="javascript:void(0)" onclick="switchAdminTab(event, 'adminPublishTab')"><i class="bi bi-plus-circle-fill me-1"></i> Tulis / Edit Berita</a></li>
           <li class="nav-item"><a class="nav-link" href="javascript:void(0)" onclick="switchAdminTab(event, 'modTab')"><i class="bi bi-shield-check me-1"></i> Antrean Moderasi <span class="badge bg-danger ms-1" id="badgePendingCount">0</span></a></li>
           <li class="nav-item"><a class="nav-link" href="javascript:void(0)" onclick="switchAdminTab(event, 'allNewsTab')"><i class="bi bi-newspaper me-1"></i> Semua Publikasi</a></li>
           <li class="nav-item"><a class="nav-link" href="javascript:void(0)" onclick="switchAdminTab(event, 'usersTab')"><i class="bi bi-people me-1"></i> Kelola Jurnalis</a></li>
-          <li class="nav-item"><a class="nav-link" href="javascript:void(0)" onclick="switchAdminTab(event, 'contactTab')"><i class="bi bi-whatsapp me-1"></i> Pengaturan WA</a></li>
+          <li class="nav-item"><a class="nav-link" href="javascript:void(0)" onclick="switchAdminTab(event, 'settingsTab')"><i class="bi bi-sliders me-1"></i> Pengaturan Portal</a></li>
         </ul>
 
-        <!-- ADMIN TAB 0: STATISTIK -->
+        <!-- ADMIN TAB 0: STATISTIK & ANALITIK -->
         <div id="dashTab" class="tab-content-admin">
           <div class="row g-3 mb-4">
             <div class="col-6 col-lg-3">
               <div class="card card-editorial p-3">
                 <small class="text-muted fw-bold">TOTAL NASKAH</small>
                 <h2 class="fw-bold my-1" id="statTotal">0</h2>
-                <small class="text-muted"><i class="bi bi-eye me-1"></i> Total Views: <strong id="statTotalViews">0</strong></small>
+                <small class="text-muted"><i class="bi bi-eye me-1 text-warning"></i> Total Views: <strong id="statTotalViews">0</strong></small>
               </div>
             </div>
             <div class="col-6 col-lg-3">
@@ -921,14 +1063,107 @@
             </div>
           </div>
 
-          <!-- DISTRIBUSI RUBRIK -->
-          <div class="card card-editorial p-4">
-            <h5 class="fw-bold mb-3"><i class="bi bi-bar-chart-fill text-warning me-2"></i>Distribusi Berita per Kategori</h5>
-            <div id="categoryStatsContainer" class="row g-3"></div>
+          <div class="row g-4">
+            <!-- DISTRIBUSI RUBRIK -->
+            <div class="col-lg-7">
+              <div class="card card-editorial p-4 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <h5 class="fw-bold mb-0"><i class="bi bi-bar-chart-fill text-warning me-2"></i>Distribusi Rubrik Berita</h5>
+                  <button onclick="exportNewsToCSV()" class="btn btn-sm btn-outline-success"><i class="bi bi-file-earmark-spreadsheet me-1"></i> Ekspor CSV</button>
+                </div>
+                <div id="categoryStatsContainer" class="row g-3"></div>
+              </div>
+            </div>
+            <!-- TOP 5 ARTIKEL TERPOPULER ADMIN -->
+            <div class="col-lg-5">
+              <div class="card card-editorial p-4 h-100">
+                <h5 class="fw-bold mb-3"><i class="bi bi-trophy-fill text-warning me-2"></i>Artikel Paling Banyak Dibaca</h5>
+                <div id="adminTopArticlesList" class="d-grid gap-2"></div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- ADMIN TAB 1: ANTREAN MODERASI -->
+        <!-- ADMIN TAB 1: TULIS, EDIT & RILIS BERITA LANGSUNG (DIRECT PUBLISH) -->
+        <div id="adminPublishTab" class="tab-content-admin d-none card card-editorial p-4 p-md-5">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div>
+              <h4 class="fw-bold mb-1" id="adminFormHeading"><i class="bi bi-megaphone-fill text-warning me-2"></i>Tulis & Rilis Berita Langsung</h4>
+              <p class="text-muted small mb-0">Sebagai Admin Redaksi, Anda dapat memublikasikan berita secara langsung atau menyunting naskah yang ada.</p>
+            </div>
+            <button type="button" id="btnCancelAdminEdit" onclick="resetAdminNewsForm()" class="btn btn-outline-secondary btn-sm d-none">
+              <i class="bi bi-x-circle me-1"></i> Batal Mode Edit
+            </button>
+          </div>
+
+          <form id="adminNewsForm">
+            <input type="hidden" id="adminEditBeritaId" value="">
+            
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Judul Berita / Artikel</label>
+              <input type="text" id="adminNewsJudul" class="form-control form-control-lg" placeholder="Masukkan judul utama berita..." required>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Rubrik / Kategori</label>
+                <select id="adminNewsKategori" class="form-select" required>
+                  <option value="Kegiatan">Liputan Kegiatan</option>
+                  <option value="Nasional">Berita Nasional</option>
+                  <option value="Wilayah">Berita Wilayah</option>
+                  <option value="Daerah">Berita Daerah</option>
+                  <option value="Opini">Artikel Opini / Gagasan</option>
+                  <option value="Prestasi">Prestasi Organisasi</option>
+                  <option value="Pengumuman">Pengumuman Resmi</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Tanggal Peristiwa</label>
+                <input type="date" id="adminNewsTanggal" class="form-control" required>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Nama Penulis / Redaksi</label>
+                <input type="text" id="adminNewsPenulis" class="form-control" placeholder="Dewan Redaksi JSIT">
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <div class="d-flex justify-content-between">
+                <label class="form-label fw-semibold">Isi Naskah Berita</label>
+                <small class="text-muted" id="adminWordCounter">0 kata</small>
+              </div>
+              <textarea id="adminNewsIsi" class="form-control" rows="9" placeholder="Tulis naskah berita lengkap di sini..." oninput="updateWordCount('adminNewsIsi', 'adminWordCounter')" required></textarea>
+            </div>
+
+            <div class="row g-3 mb-4">
+              <div class="col-md-7">
+                <label class="form-label fw-semibold">Foto Liputan Utama</label>
+                <input type="file" id="adminNewsGambar" class="form-control" accept="image/*" onchange="previewUploadImage(this, 'adminUploadPreviewWrap', 'adminUploadPreviewImg')">
+                <div id="adminUploadPreviewWrap" class="mt-2 d-none">
+                  <img id="adminUploadPreviewImg" src="" class="rounded border" style="max-height: 150px;">
+                  <small class="d-block text-success mt-1"><i class="bi bi-check-circle"></i> Foto siap diunggah</small>
+                </div>
+              </div>
+              <div class="col-md-5">
+                <label class="form-label fw-semibold">Status Publikasi</label>
+                <select id="adminNewsStatus" class="form-select border-warning fw-semibold">
+                  <option value="Disetujui" selected>✅ Rilis Langsung (Terpublikasi)</option>
+                  <option value="Menunggu">⏳ Simpan ke Antrean Moderasi</option>
+                  <option value="Ditolak">❌ Draft Tertahan / Ditolak</option>
+                </select>
+                <div class="form-text">Pilih <strong>Rilis Langsung</strong> agar berita langsung muncul di halaman depan portal.</div>
+              </div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+              <button type="button" id="btnAdminSubmitNews" onclick="handleAdminNewsSubmit()" class="btn btn-warning fw-bold px-4 py-2 shadow-sm">
+                <i class="bi bi-send-check-fill me-1"></i> Rilis & Publikasikan Berita
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- ADMIN TAB 2: ANTREAN MODERASI -->
         <div id="modTab" class="tab-content-admin d-none card card-editorial p-4">
           <h5 class="fw-bold mb-3"><i class="bi bi-hourglass-split text-warning me-2"></i>Naskah Menunggu Persetujuan</h5>
           <div class="table-responsive">
@@ -941,10 +1176,10 @@
           </div>
         </div>
 
-        <!-- ADMIN TAB 2: SEMUA BERITA -->
+        <!-- ADMIN TAB 3: SEMUA BERITA (DENGAN FITUR EDIT, RILIS, HAPUS) -->
         <div id="allNewsTab" class="tab-content-admin d-none card card-editorial p-4">
           <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-            <h5 class="fw-bold mb-0"><i class="bi bi-collection text-warning me-2"></i>Arsip Seluruh Berita</h5>
+            <h5 class="fw-bold mb-0"><i class="bi bi-collection text-warning me-2"></i>Kelola Seluruh Berita Portal</h5>
             <div class="d-flex gap-2">
               <input type="text" id="searchAdminAllNews" class="form-control form-control-sm" placeholder="Cari judul/penulis..." oninput="renderAdminAllNewsTable()">
               <select id="filterAdminAllStatus" class="form-select form-select-sm" onchange="renderAdminAllNewsTable()">
@@ -965,7 +1200,7 @@
           </div>
         </div>
 
-        <!-- ADMIN TAB 3: KELOLA USER -->
+        <!-- ADMIN TAB 4: KELOLA USER -->
         <div id="usersTab" class="tab-content-admin d-none card card-editorial p-4">
           <h5 class="fw-bold mb-3"><i class="bi bi-people-fill text-warning me-2"></i>Daftar Kontributor & Dewan Redaksi</h5>
           <div class="table-responsive">
@@ -978,15 +1213,46 @@
           </div>
         </div>
 
-        <!-- ADMIN TAB 4: NARAHUBUNG WA -->
-        <div id="contactTab" class="tab-content-admin d-none card card-editorial p-4" style="max-width: 500px;">
-          <h5 class="fw-bold mb-2"><i class="bi bi-whatsapp text-success me-2"></i>Nomor WhatsApp Redaksi</h5>
-          <p class="text-muted small mb-3">Nomor ini digunakan untuk tombol konfirmasi otomatis setelah jurnalis mengirim berita.</p>
-          <div class="input-group mb-3">
-            <span class="input-group-text">+</span>
-            <input type="text" id="inputAdminPhone" class="form-control" placeholder="6281234567890">
+        <!-- ADMIN TAB 5: PENGATURAN PORTAL & NARAHUBUNG -->
+        <div id="settingsTab" class="tab-content-admin d-none">
+          <div class="row g-4">
+            <div class="col-md-6">
+              <div class="card card-editorial p-4 h-100">
+                <h5 class="fw-bold mb-2"><i class="bi bi-megaphone text-warning me-2"></i>Pengumuman & Identitas Portal</h5>
+                <p class="text-muted small mb-3">Tampilkan bilah pengumuman khusus di bagian atas portal utama untuk informasi penting.</p>
+                
+                <div class="mb-3">
+                  <label class="form-label small fw-bold">Tagline Header Portal</label>
+                  <input type="text" id="inputPortalTagline" class="form-control" placeholder="PORTAL REDAKSI & PERS">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label small fw-bold">Teks Pengumuman Khusus</label>
+                  <textarea id="inputAnnouncementText" class="form-control" rows="3" placeholder="Contoh: Rapat Kerja Wilayah JSIT Lampung akan dilaksanakan pada..."></textarea>
+                </div>
+                <div class="form-check form-switch mb-4">
+                  <input class="form-check-input" type="checkbox" id="switchAnnouncementActive">
+                  <label class="form-check-label fw-semibold" for="switchAnnouncementActive">Tampilkan Banner Pengumuman di Portal Utama</label>
+                </div>
+                <button type="button" id="btnSavePortalSettings" onclick="handleSavePortalSettings()" class="btn btn-warning fw-bold">
+                  <i class="bi bi-check-circle me-1"></i> Simpan Pengaturan Portal
+                </button>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="card card-editorial p-4 h-100">
+                <h5 class="fw-bold mb-2"><i class="bi bi-whatsapp text-success me-2"></i>Nomor WhatsApp Narahubung Redaksi</h5>
+                <p class="text-muted small mb-3">Nomor ini digunakan untuk tombol konfirmasi otomatis setelah jurnalis mengirim berita.</p>
+                <div class="input-group mb-3">
+                  <span class="input-group-text">+</span>
+                  <input type="text" id="inputAdminPhone" class="form-control" placeholder="6281234567890">
+                </div>
+                <button type="button" id="btnSaveContact" onclick="handleSaveContact()" class="btn btn-dark fw-bold">
+                  <i class="bi bi-floppy me-1"></i> Simpan Nomor WA
+                </button>
+              </div>
+            </div>
           </div>
-          <button type="button" id="btnSaveContact" onclick="handleSaveContact()" class="btn btn-warning fw-bold">Simpan Nomor WA</button>
         </div>
       </div>
     </div>
@@ -1021,14 +1287,14 @@
           <p class="small text-secondary mb-1"><i class="bi bi-geo-alt-fill text-warning me-2"></i>Bandar Lampung, Lampung, Indonesia</p>
           <p class="small text-secondary mb-3"><i class="bi bi-envelope-fill text-warning me-2"></i>sekretariat@jsit.or.id</p>
           <button onclick="handleLoginIconClick()" class="btn btn-outline-warning btn-sm rounded-pill px-3">
-            <i class="bi bi-pen me-1"></i> Ruang Jurnalis
+            <i class="bi bi-pen me-1"></i> Ruang Redaksi
           </button>
         </div>
       </div>
       <hr class="border-secondary my-4">
       <div class="d-flex flex-wrap justify-content-between align-items-center small text-secondary">
         <span>&copy; 2026 Portal Berita & Pers JSIT Lampung.</span>
-        <span>Ditenagai oleh Sistem Redaksi Digital</span>
+        <span>Ditenagai oleh Sistem Redaksi Digital v3.0</span>
       </div>
     </div>
   </footer>
@@ -1049,8 +1315,18 @@
     let adminUsersCache = [];
     let currentAdminPhone = "6281234567890";
     let activePublicCategory = "ALL";
+    let savedBookmarks = JSON.parse(localStorage.getItem('jsit_bookmarks') || '[]');
+    let readerFontSize = 1.05; // rem
 
-    // 1. JAM DIGITAL REAL-TIME
+    // 1. GLOBAL SCROLL PROGRESS BAR
+    window.addEventListener('scroll', () => {
+      const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+      document.getElementById('topScrollIndicator').style.width = scrolled + "%";
+    });
+
+    // 2. JAM DIGITAL REAL-TIME
     function updateDigitalClock() {
       const now = new Date();
       const dateStr = now.toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
@@ -1061,7 +1337,7 @@
     setInterval(updateDigitalClock, 1000);
     updateDigitalClock();
 
-    // 2. DARK MODE DENGAN PENYIMPANAN OTOMATIS
+    // 3. DARK MODE
     const themeToggleBtn = document.getElementById('theme-toggle');
     const themeIcon = document.getElementById('theme-icon');
     if (localStorage.getItem('jsit_dark_mode') === 'true') {
@@ -1074,7 +1350,7 @@
       localStorage.setItem('jsit_dark_mode', isDark);
     });
 
-    // 3. SEARCH TOGGLE NAVBAR
+    // 4. SEARCH TOGGLE NAVBAR
     const searchBox = document.getElementById('searchBox');
     const searchBtn = document.getElementById('searchBtn');
     const searchInput = document.getElementById('searchInput');
@@ -1087,9 +1363,63 @@
       if (!searchBox.contains(e.target)) searchBox.classList.remove('active');
     });
 
-    // 4. FETCH BERITA PUBLIK (FAST LOADING DENGAN CACHE)
+    // 5. BOOKMARK / ARTIKEL TERSIMPAN
+    function updateBookmarkBadge() {
+      const badge = document.getElementById('bookmarkCounterBadge');
+      if (savedBookmarks.length > 0) {
+        badge.innerText = savedBookmarks.length;
+        badge.classList.remove('d-none');
+      } else {
+        badge.classList.add('d-none');
+      }
+    }
+
+    function toggleBookmark(beritaId, event) {
+      if (event) event.stopPropagation();
+      const idx = savedBookmarks.indexOf(beritaId);
+      if (idx > -1) {
+        savedBookmarks.splice(idx, 1);
+      } else {
+        savedBookmarks.push(beritaId);
+      }
+      localStorage.setItem('jsit_bookmarks', JSON.stringify(savedBookmarks));
+      updateBookmarkBadge();
+      renderNewsGrid(publicNewsCache);
+    }
+
+    function showSavedBookmarksModal() {
+      const bookmarkedArticles = rawPublicNews.filter(n => savedBookmarks.includes(n.beritaId));
+      if (!bookmarkedArticles.length) {
+        return Swal.fire({
+          icon: 'info',
+          title: 'Daftar Bacaan Kosong',
+          text: 'Klik ikon pita (bookmark) pada kartu berita untuk menyimpannya agar mudah dibaca nanti.',
+          confirmButtonColor: '#0a2540'
+        });
+      }
+
+      const listHtml = bookmarkedArticles.map(art => `
+        <div class="d-flex justify-content-between align-items-center p-2 mb-2 border rounded text-start">
+          <div style="cursor:pointer;" onclick="Swal.close(); readPublicNewsModal('${art.beritaId}')">
+            <div class="fw-bold small text-dark">${art.judul}</div>
+            <small class="text-muted">${art.kategori} • ${art.tanggalKegiatan || art.tanggalKirim}</small>
+          </div>
+          <button onclick="toggleBookmark('${art.beritaId}'); showSavedBookmarksModal();" class="btn btn-sm btn-outline-danger ms-2" title="Hapus"><i class="bi bi-trash"></i></button>
+        </div>
+      `).join('');
+
+      Swal.fire({
+        title: `<i class="bi bi-bookmark-star-fill text-warning me-2"></i>Artikel Tersimpan (${bookmarkedArticles.length})`,
+        html: `<div style="max-height:350px; overflow-y:auto;">${listHtml}</div>`,
+        width: '600px',
+        confirmButtonText: 'Tutup',
+        confirmButtonColor: '#0a2540'
+      });
+    }
+
+    // 6. FETCH BERITA PUBLIK (FAST LOADING DENGAN CACHE)
     async function fetchPortalNews() {
-      // Tampilkan cache instan jika ada agar loading terasa 0 detik
+      updateBookmarkBadge();
       const cachedData = sessionStorage.getItem('jsit_public_news');
       if (cachedData) {
         const parsed = JSON.parse(cachedData);
@@ -1106,13 +1436,13 @@
         if (res.adminPhone) currentAdminPhone = res.adminPhone;
         
         if (newsList.length > 0) {
-          sessionStorage.setItem('jsit_public_news', JSON.stringify({ news: newsList, adminPhone: currentAdminPhone }));
-          applyPublicNewsData({ news: newsList });
+          const payload = { news: newsList, adminPhone: currentAdminPhone, settings: res.settings };
+          sessionStorage.setItem('jsit_public_news', JSON.stringify(payload));
+          applyPublicNewsData(payload);
         } else if (!cachedData) {
           renderFallbackData();
         }
       } catch (err) {
-        console.warn("Menggunakan data cadangan:", err);
         if (!cachedData) renderFallbackData();
       }
     }
@@ -1120,9 +1450,43 @@
     function applyPublicNewsData(data) {
       rawPublicNews = data.news;
       publicNewsCache = [...rawPublicNews];
+      
+      // Terapkan Pengaturan Portal dari Admin
+      if (data.settings) {
+        if (data.settings.tagline) {
+          document.getElementById('portalTaglineText').innerText = data.settings.tagline;
+        }
+        const annBar = document.getElementById('portalAnnouncementBar');
+        if (data.settings.announcementActive && data.settings.announcementText) {
+          document.getElementById('portalAnnouncementContent').innerText = data.settings.announcementText;
+          annBar.classList.remove('d-none');
+        } else {
+          annBar.classList.add('d-none');
+        }
+      }
+
       renderTicker(publicNewsCache);
       renderHeroSlider(publicNewsCache.slice(0, 4));
+      renderTrendingTop5(rawPublicNews);
       handlePublicSearch();
+    }
+
+    function renderTrendingTop5(allNews) {
+      const sortedByViews = [...allNews].sort((a, b) => (Number(b.views) || 0) - (Number(a.views) || 0)).slice(0, 5);
+      const container = document.getElementById('trendingListContainer');
+      if (!sortedByViews.length) return;
+
+      container.innerHTML = sortedByViews.map((item, idx) => `
+        <div class="trending-item" onclick="readPublicNewsModal('${item.beritaId || idx}')">
+          <div class="trending-rank">0${idx + 1}</div>
+          <div class="flex-1">
+            <div class="trending-title">${item.judul || item.title}</div>
+            <small class="text-muted" style="font-size:0.72rem;">
+              <span class="text-warning fw-semibold">${item.kategori}</span> • <i class="bi bi-eye"></i> ${item.views || 0}
+            </small>
+          </div>
+        </div>
+      `).join('');
     }
 
     function filterPublicCategory(category) {
@@ -1133,7 +1497,7 @@
         link.classList.toggle('active', link.getAttribute('data-cat') === category);
       });
 
-      document.getElementById('publicCategoryTitle').innerText = category === 'ALL' ? 'Berita Terkini' : `Rubrik: ${category}`;
+      document.getElementById('publicCategoryTitle').innerText = category === 'ALL' ? 'Kabar Terbaru' : `Rubrik: ${category}`;
       handlePublicSearch();
     }
 
@@ -1180,11 +1544,7 @@
       const dots = document.getElementById('dotsContainer');
       totalSlides = heroData.length;
 
-      if (!totalSlides) {
-        document.getElementById('heroSection').classList.add('d-none');
-        return;
-      }
-      document.getElementById('heroSection').classList.remove('d-none');
+      if (!totalSlides) return;
 
       wrapper.innerHTML = heroData.map((item, idx) => `
         <div class="hero-slide ${idx === 0 ? 'active' : ''}" onclick="readPublicNewsModal('${item.beritaId || idx}')">
@@ -1192,7 +1552,7 @@
           <div class="hero-overlay">
             <span class="hero-tag">${item.kategori || 'HEADLINE'}</span>
             <h1 class="hero-title">${item.judul || item.title}</h1>
-            <div class="d-flex align-items-center gap-3 text-light small opacity-75">
+            <div class="d-flex flex-wrap align-items-center gap-3 text-light small opacity-75">
               <span><i class="bi bi-person-circle me-1 text-warning"></i> ${item.namaPenulis || 'Redaksi JSIT'}</span>
               <span><i class="bi bi-calendar3 me-1 text-warning"></i> ${item.tanggalKegiatan || item.tanggalKirim || ''}</span>
               <span><i class="bi bi-eye me-1 text-warning"></i> ${item.views || 0}x dibaca</span>
@@ -1248,32 +1608,43 @@
         return;
       }
 
-      grid.innerHTML = data.map((item, idx) => `
-        <div class="col-md-6 col-lg-4">
-          <article class="news-card" onclick="readPublicNewsModal('${item.beritaId || idx}')">
-            <div class="news-thumb-wrap">
-              <span class="news-cat-pill">${item.kategori || 'BERITA'}</span>
-              <img src="${item.gambar || 'https://images.unsplash.com/photo-1585829365295-ab7cd400c167?auto=format&fit=crop&w=800&q=80'}" class="news-thumb" alt="Thumbnail" loading="lazy">
-            </div>
-            <div class="news-body">
-              <h3 class="news-title">${item.judul || item.title}</h3>
-              <p class="news-excerpt">${item.isi || ''}</p>
-              <div class="news-footer">
-                <span><i class="bi bi-person me-1 text-warning"></i>${(item.namaPenulis || 'Redaksi').split('(')[0]}</span>
-                <span><i class="bi bi-eye me-1"></i>${item.views || 0} &bull; ${item.tanggalKegiatan || item.tanggalKirim || ''}</span>
+      grid.innerHTML = data.map((item, idx) => {
+        const isBookmarked = savedBookmarks.includes(item.beritaId);
+        return `
+          <div class="col-md-6 col-lg-4">
+            <article class="news-card" onclick="readPublicNewsModal('${item.beritaId || idx}')">
+              <div class="news-thumb-wrap">
+                <span class="news-cat-pill">${item.kategori || 'BERITA'}</span>
+                <button class="card-bookmark-btn ${isBookmarked ? 'saved' : ''}" onclick="toggleBookmark('${item.beritaId}', event)" title="${isBookmarked ? 'Hapus dari Simpanan' : 'Simpan Baca Nanti'}">
+                  <i class="fa-${isBookmarked ? 'solid' : 'regular'} fa-bookmark"></i>
+                </button>
+                <img src="${item.gambar || 'https://images.unsplash.com/photo-1585829365295-ab7cd400c167?auto=format&fit=crop&w=800&q=80'}" class="news-thumb" alt="Thumbnail" loading="lazy">
               </div>
-            </div>
-          </article>
-        </div>
-      `).join('');
+              <div class="news-body">
+                <h3 class="news-title">${item.judul || item.title}</h3>
+                <p class="news-excerpt">${item.isi || ''}</p>
+                <div class="news-footer">
+                  <span><i class="bi bi-person me-1 text-warning"></i>${(item.namaPenulis || 'Redaksi').split('(')[0]}</span>
+                  <span><i class="bi bi-eye me-1"></i>${item.views || 0} &bull; ${item.tanggalKegiatan || item.tanggalKirim || ''}</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        `;
+      }).join('');
     }
 
-    // MODAL PEMBACA ARTIKEL FULL-POWER + SHARE SOSMED + HITUNG VIEWS
+    // MODAL PEMBACA ARTIKEL FULL-POWER (FONT ADJUSTER, SHARE, RELATED NEWS)
+    function adjustReaderFont(delta) {
+      readerFontSize = Math.min(1.4, Math.max(0.9, readerFontSize + delta));
+      const area = document.getElementById('articleScrollArea');
+      if (area) area.style.fontSize = readerFontSize + 'rem';
+    }
+
     function readPublicNewsModal(idOrIdx) {
       const item = rawPublicNews.find(n => n.beritaId === idOrIdx) || publicNewsCache[idOrIdx] || rawPublicNews[idOrIdx];
       if (!item) return;
 
-      // Tambah hitungan views ke server secara background
       if (item.beritaId) {
         item.views = (Number(item.views) || 0) + 1;
         callApi("incrementViews", { beritaId: item.beritaId }).catch(() => {});
@@ -1282,31 +1653,57 @@
       const shareText = encodeURIComponent(`*${item.judul}*\n\nBaca selengkapnya di Portal Redaksi JSIT Lampung:\n${window.location.href}`);
       const estReadMin = Math.max(1, Math.ceil((item.isi || '').split(/\s+/).length / 200));
 
+      // Berita Terkait (Kategori sama, bukan berita ini)
+      const related = rawPublicNews.filter(n => n.kategori === item.kategori && n.beritaId !== item.beritaId).slice(0, 2);
+      const relatedHtml = related.length ? `
+        <div class="mt-4 pt-3 border-top">
+          <h6 class="fw-bold text-dark mb-2"><i class="bi bi-journals text-warning me-1"></i> Baca Juga di Rubrik ${item.kategori}:</h6>
+          <div class="row g-2">
+            ${related.map(r => `
+              <div class="col-md-6">
+                <div class="p-2 border rounded bg-light" style="cursor:pointer;" onclick="readPublicNewsModal('${r.beritaId}')">
+                  <div class="fw-bold small text-dark text-truncate">${r.judul}</div>
+                  <small class="text-muted">${r.tanggalKegiatan || r.tanggalKirim}</small>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      ` : '';
+
       Swal.fire({
         html: `
           <div class="reading-progress-wrap"><div class="reading-progress-bar" id="modalReadProgress"></div></div>
           <div class="text-start pt-3 px-2">
-            <span class="badge bg-warning text-dark mb-2">${item.kategori || 'BERITA'}</span>
-            <h3 class="editorial-font fw-bold mb-2 text-dark">${item.judul}</h3>
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="badge bg-warning text-dark">${item.kategori || 'BERITA'}</span>
+              <div class="btn-group btn-group-sm" title="Atur Ukuran Teks">
+                <button type="button" onclick="adjustReaderFont(-0.1)" class="btn btn-outline-secondary fw-bold">A-</button>
+                <button type="button" onclick="adjustReaderFont(0.1)" class="btn btn-outline-secondary fw-bold">A+</button>
+              </div>
+            </div>
+            <h3 class="editorial-serif fw-bold mb-2 text-dark">${item.judul}</h3>
             <div class="d-flex flex-wrap gap-3 text-muted small pb-3 mb-3 border-bottom">
               <span><i class="bi bi-person-fill text-warning me-1"></i><strong>${item.namaPenulis || 'Dewan Redaksi'}</strong></span>
               <span><i class="bi bi-calendar-event me-1"></i>${item.tanggalKegiatan || item.tanggalKirim || ''}</span>
               <span><i class="bi bi-clock me-1"></i>${estReadMin} mnt baca</span>
               <span><i class="bi bi-eye-fill me-1"></i>${item.views || 1} tayangan</span>
             </div>
-            ${item.gambar ? `<img src="${item.gambar}" class="img-fluid rounded-3 mb-4 w-100 shadow-sm" style="max-height:360px; object-fit:cover;">` : ''}
-            <div id="articleScrollArea" class="text-dark" style="white-space: pre-line; text-align: justify; line-height: 1.85; font-size: 1rem;">${item.isi}</div>
+            ${item.gambar ? `<img src="${item.gambar}" class="img-fluid rounded-3 mb-4 w-100 shadow-sm" style="max-height:380px; object-fit:cover;">` : ''}
+            <div id="articleScrollArea" class="editorial-serif text-dark" style="white-space: pre-line; text-align: justify; line-height: 1.9; font-size: ${readerFontSize}rem;">${item.isi}</div>
             
+            ${relatedHtml}
+
             <div class="mt-4 pt-3 border-top d-flex flex-wrap justify-content-between align-items-center gap-2">
               <span class="small fw-bold text-muted">Bagikan Artikel:</span>
               <div class="d-flex gap-2">
                 <a href="https://wa.me/?text=${shareText}" target="_blank" class="btn btn-sm btn-success rounded-pill px-3"><i class="bi bi-whatsapp me-1"></i> WhatsApp</a>
-                <button onclick="navigator.clipboard.writeText('${item.judul} - ${window.location.href}'); Swal.showValidationMessage('Tautan disalin!');" class="btn btn-sm btn-outline-dark rounded-pill px-3"><i class="bi bi-link-45deg me-1"></i> Salin Link</button>
+                <button onclick="navigator.clipboard.writeText('${item.judul} - ${window.location.href}'); Swal.showValidationMessage('Tautan disalin ke clipboard!');" class="btn btn-sm btn-outline-dark rounded-pill px-3"><i class="bi bi-link-45deg me-1"></i> Salin Link</button>
               </div>
             </div>
           </div>
         `,
-        width: '780px',
+        width: '800px',
         showConfirmButton: true,
         confirmButtonText: 'Tutup Artikel',
         confirmButtonColor: '#0a2540',
@@ -1333,10 +1730,11 @@
       publicNewsCache = sample;
       renderTicker(sample);
       renderHeroSlider(sample);
+      renderTrendingTop5(sample);
       renderNewsGrid(sample);
     }
 
-    // 5. KOMPRESI GAMBAR OTOMATIS SEBELUM UPLOAD (SUPER CEPAT & HEMAT KUOTA)
+    // 7. KOMPRESI GAMBAR OTOMATIS
     function compressImage(file, maxWidth = 1200, quality = 0.78) {
       return new Promise((resolve) => {
         const reader = new FileReader();
@@ -1348,7 +1746,6 @@
             const canvas = document.createElement('canvas');
             let width = img.width;
             let height = img.height;
-
             if (width > maxWidth) {
               height = Math.round((height * maxWidth) / width);
               width = maxWidth;
@@ -1363,9 +1760,9 @@
       });
     }
 
-    async function previewUploadImage(input) {
-      const wrap = document.getElementById('uploadPreviewWrap');
-      const img = document.getElementById('uploadPreviewImg');
+    async function previewUploadImage(input, wrapId, imgId) {
+      const wrap = document.getElementById(wrapId);
+      const img = document.getElementById(imgId);
       if (input.files && input.files[0]) {
         const compressed = await compressImage(input.files[0]);
         img.src = compressed;
@@ -1375,13 +1772,13 @@
       }
     }
 
-    function updateWordCount() {
-      const text = document.getElementById('newsIsi').value.trim();
+    function updateWordCount(textareaId, counterId) {
+      const text = document.getElementById(textareaId).value.trim();
       const words = text ? text.split(/\s+/).length : 0;
-      document.getElementById('wordCounter').innerText = `${words} kata`;
+      document.getElementById(counterId).innerText = `${words} kata`;
     }
 
-    // 6. API HELPER
+    // 8. API HELPER
     async function callApi(action, payload = {}) {
       const response = await fetch(API_URL, {
         method: "POST",
@@ -1392,7 +1789,7 @@
       return await response.json();
     }
 
-    // 7. AUTENTIKASI & NAVIGASI DASHBOARD
+    // 9. AUTENTIKASI & NAVIGASI DASHBOARD
     window.onload = function() {
       fetchPortalNews();
       const saved = localStorage.getItem('portalUser');
@@ -1439,7 +1836,7 @@
       try {
         const res = await callApi("login", { email, password });
         btn.disabled = false;
-        btn.innerHTML = `<i class="bi bi-box-arrow-in-right me-1"></i> Masuk ke Ruang Redaksi`;
+        btn.innerHTML = `<i class="bi bi-box-arrow-in-right me-1"></i> Masuk Sekarang`;
 
         if (res.success) {
           currentUser = res.user;
@@ -1452,7 +1849,7 @@
         }
       } catch (e) {
         btn.disabled = false;
-        btn.innerHTML = `<i class="bi bi-box-arrow-in-right me-1"></i> Masuk ke Ruang Redaksi`;
+        btn.innerHTML = `<i class="bi bi-box-arrow-in-right me-1"></i> Masuk Sekarang`;
         Swal.fire('Error', e.message, 'error');
       }
     }
@@ -1518,19 +1915,20 @@
       if (currentUser.role === 'Admin') {
         document.getElementById('adminDashboard').classList.remove('d-none');
         document.getElementById('userDashboard').classList.add('d-none');
+        document.getElementById('adminNewsPenulis').value = `${currentUser.nama} (${currentUser.divisi})`;
+        document.getElementById('adminNewsTanggal').valueAsDate = new Date();
         loadAdminData();
       } else {
         document.getElementById('userDashboard').classList.remove('d-none');
         document.getElementById('adminDashboard').classList.add('d-none');
-        document.getElementById('formUserId').value = currentUser.userId;
-        document.getElementById('formPenulis').value = `${currentUser.nama} (${currentUser.divisi})`;
         document.getElementById('profNama').value = currentUser.nama;
         document.getElementById('profDivisi').value = currentUser.divisi;
+        document.getElementById('newsTanggal').valueAsDate = new Date();
         loadUserData();
       }
     }
 
-    // 8. FUNGSI KONTRIBUTOR (USER)
+    // 10. FUNGSI KONTRIBUTOR (USER)
     async function loadUserData() {
       const res = await callApi("getUserNewsData", { userId: currentUser.userId });
       userNewsCache = res.news || [];
@@ -1585,13 +1983,12 @@
       document.getElementById('newsKategori').value = item.kategori;
       document.getElementById('newsTanggal').value = item.tanggalKegiatan;
       document.getElementById('newsIsi').value = item.isi;
-      updateWordCount();
+      updateWordCount('newsIsi', 'wordCounter');
 
       document.getElementById('formNewsHeading').innerHTML = `<i class="bi bi-pencil-square text-warning me-2"></i>Edit Naskah Berita`;
       document.getElementById('btnSubmitNews').innerHTML = `<i class="bi bi-check2-circle me-1"></i> Simpan Perubahan Naskah`;
       document.getElementById('btnCancelEdit').classList.remove('d-none');
 
-      // Pindah ke tab form
       document.querySelector('#userTabs .nav-link').click();
     }
 
@@ -1602,7 +1999,7 @@
       document.getElementById('formNewsHeading').innerHTML = `<i class="bi bi-send-plus text-warning me-2"></i>Kirim Naskah Berita Baru`;
       document.getElementById('btnSubmitNews').innerHTML = `<i class="bi bi-cloud-arrow-up-fill me-1"></i> Kirim ke Meja Redaksi`;
       document.getElementById('btnCancelEdit').classList.add('d-none');
-      updateWordCount();
+      updateWordCount('newsIsi', 'wordCounter');
     }
 
     async function handleNewsSubmit() {
@@ -1689,7 +2086,7 @@
       document.getElementById(tabId).classList.remove('d-none');
     }
 
-    // 9. FUNGSI ADMIN REDAKSI
+    // 11. FUNGSI ADMIN REDAKSI (TULIS, EDIT, RILIS, MODERASI, ANALITIK, PENGATURAN)
     async function loadAdminData() {
       const data = await callApi("getAdminDashboardData");
       adminNewsCache = data.news || [];
@@ -1698,8 +2095,12 @@
         currentAdminPhone = data.adminPhone;
         document.getElementById('inputAdminPhone').value = currentAdminPhone;
       }
+      if (data.settings) {
+        document.getElementById('inputPortalTagline').value = data.settings.tagline || "PORTAL REDAKSI & PERS";
+        document.getElementById('inputAnnouncementText').value = data.settings.announcementText || "";
+        document.getElementById('switchAnnouncementActive').checked = Boolean(data.settings.announcementActive);
+      }
 
-      // Update Statistik
       const pending = adminNewsCache.filter(n => n.status === 'Menunggu');
       const totalViews = adminNewsCache.reduce((sum, n) => sum + (Number(n.views) || 0), 0);
 
@@ -1716,7 +2117,7 @@
         const count = adminNewsCache.filter(n => n.kategori === c).length;
         const pct = adminNewsCache.length ? Math.round((count / adminNewsCache.length) * 100) : 0;
         return `
-          <div class="col-md-4">
+          <div class="col-md-6">
             <div class="d-flex justify-content-between small fw-semibold mb-1">
               <span>${c}</span><span>${count} (${pct}%)</span>
             </div>
@@ -1725,6 +2126,18 @@
             </div>
           </div>`;
       }).join('');
+
+      // Render Top 5 Artikel Terpopuler Admin
+      const top5 = [...adminNewsCache].sort((a, b) => (Number(b.views) || 0) - (Number(a.views) || 0)).slice(0, 5);
+      document.getElementById('adminTopArticlesList').innerHTML = top5.length ? top5.map((art, i) => `
+        <div class="d-flex justify-content-between align-items-center p-2 border rounded bg-light-subtle">
+          <div class="text-truncate me-2">
+            <span class="badge bg-warning text-dark me-1">#${i + 1}</span>
+            <span class="small fw-semibold">${art.judul}</span>
+          </div>
+          <span class="badge bg-dark"><i class="bi bi-eye me-1"></i>${art.views || 0}</span>
+        </div>
+      `).join('') : '<small class="text-muted">Belum ada data artikel.</small>';
 
       // Tabel Antrean Moderasi
       document.getElementById('tblModBody').innerHTML = pending.length ? pending.map(item => `
@@ -1736,7 +2149,8 @@
           <td>
             <div class="btn-group btn-group-sm">
               <button onclick="previewAdminNews('${item.beritaId}')" class="btn btn-outline-primary" title="Baca Naskah"><i class="bi bi-eye"></i></button>
-              <button onclick="actionModerate('${item.beritaId}', 'Disetujui')" class="btn btn-success"><i class="bi bi-check-lg"></i> Setujui</button>
+              <button onclick="startAdminEditNews('${item.beritaId}')" class="btn btn-outline-warning" title="Edit Naskah"><i class="bi bi-pencil"></i></button>
+              <button onclick="actionModerate('${item.beritaId}', 'Disetujui')" class="btn btn-success"><i class="bi bi-check-lg"></i> Rilis</button>
               <button onclick="actionModerate('${item.beritaId}', 'Ditolak')" class="btn btn-danger"><i class="bi bi-x-lg"></i> Tolak</button>
             </div>
           </td>
@@ -1747,6 +2161,104 @@
       renderAdminUsersTable();
     }
 
+    // ADMIN DIRECT PUBLISH & EDIT NASKAH
+    function startAdminEditNews(beritaId) {
+      const item = adminNewsCache.find(n => n.beritaId === beritaId);
+      if (!item) return;
+
+      document.getElementById('adminEditBeritaId').value = item.beritaId;
+      document.getElementById('adminNewsJudul').value = item.judul;
+      document.getElementById('adminNewsKategori').value = item.kategori;
+      document.getElementById('adminNewsTanggal').value = item.tanggalKegiatan;
+      document.getElementById('adminNewsPenulis').value = item.namaPenulis;
+      document.getElementById('adminNewsIsi').value = item.isi;
+      document.getElementById('adminNewsStatus').value = item.status;
+      updateWordCount('adminNewsIsi', 'adminWordCounter');
+
+      document.getElementById('adminFormHeading').innerHTML = `<i class="bi bi-pencil-square text-warning me-2"></i>Sunting Berita: ${item.beritaId}`;
+      document.getElementById('btnAdminSubmitNews').innerHTML = `<i class="bi bi-check2-all me-1"></i> Simpan & Perbarui Berita`;
+      document.getElementById('btnCancelAdminEdit').classList.remove('d-none');
+
+      // Pindah ke tab Admin Publish
+      const publishNav = document.querySelectorAll('#adminTabs .nav-link')[1];
+      if (publishNav) publishNav.click();
+    }
+
+    function resetAdminNewsForm() {
+      document.getElementById('adminNewsForm').reset();
+      document.getElementById('adminEditBeritaId').value = "";
+      document.getElementById('adminNewsPenulis').value = `${currentUser.nama} (${currentUser.divisi})`;
+      document.getElementById('adminNewsTanggal').valueAsDate = new Date();
+      document.getElementById('adminNewsStatus').value = "Disetujui";
+      document.getElementById('adminUploadPreviewWrap').classList.add('d-none');
+      document.getElementById('adminFormHeading').innerHTML = `<i class="bi bi-megaphone-fill text-warning me-2"></i>Tulis & Rilis Berita Langsung`;
+      document.getElementById('btnAdminSubmitNews').innerHTML = `<i class="bi bi-send-check-fill me-1"></i> Rilis & Publikasikan Berita`;
+      document.getElementById('btnCancelAdminEdit').classList.add('d-none');
+      updateWordCount('adminNewsIsi', 'adminWordCounter');
+    }
+
+    async function handleAdminNewsSubmit() {
+      const editId = document.getElementById('adminEditBeritaId').value;
+      const judul = document.getElementById('adminNewsJudul').value.trim();
+      const kategori = document.getElementById('adminNewsKategori').value;
+      const tanggal = document.getElementById('adminNewsTanggal').value;
+      const penulis = document.getElementById('adminNewsPenulis').value.trim() || `${currentUser.nama} (Redaksi)`;
+      const isi = document.getElementById('adminNewsIsi').value.trim();
+      const status = document.getElementById('adminNewsStatus').value;
+
+      if (!judul || !tanggal || !isi) {
+        return Swal.fire('Perhatian', 'Judul, tanggal, dan isi berita wajib diisi!', 'warning');
+      }
+
+      const btn = document.getElementById('btnAdminSubmitNews');
+      btn.disabled = true;
+      btn.innerHTML = `<span class="spinner-border spinner-border-sm me-2"></span>Memproses...`;
+
+      let gambarBase64 = "", gambarType = "", gambarName = "";
+      const fileInput = document.getElementById('adminNewsGambar').files[0];
+      if (fileInput) {
+        gambarBase64 = await compressImage(fileInput);
+        gambarType = "image/jpeg";
+        gambarName = fileInput.name.replace(/\.[^/.]+$/, "") + ".jpg";
+      }
+
+      const payload = {
+        beritaId: editId,
+        userId: currentUser.userId,
+        penulis,
+        judul,
+        kategori,
+        tanggal,
+        isi,
+        status,
+        isAdminEdit: true,
+        gambarBase64,
+        gambarType,
+        gambarName
+      };
+
+      try {
+        const actionName = editId ? "editNews" : "submitNews";
+        const res = await callApi(actionName, { data: payload });
+        btn.disabled = false;
+
+        if (res.success) {
+          resetAdminNewsForm();
+          sessionStorage.removeItem('jsit_public_news');
+          await loadAdminData();
+          await fetchPortalNews();
+          Swal.fire('Berhasil!', res.message, 'success');
+        } else {
+          btn.innerHTML = `<i class="bi bi-send-check-fill me-1"></i> Rilis & Publikasikan Berita`;
+          Swal.fire('Gagal', res.message, 'error');
+        }
+      } catch (e) {
+        btn.disabled = false;
+        btn.innerHTML = `<i class="bi bi-send-check-fill me-1"></i> Rilis & Publikasikan Berita`;
+        Swal.fire('Error', e.message, 'error');
+      }
+    }
+
     function previewAdminNews(beritaId) {
       const item = adminNewsCache.find(n => n.beritaId === beritaId);
       if (!item) return;
@@ -1754,13 +2266,18 @@
         title: item.judul,
         html: `
           <div class="text-start">
-            <p class="small text-muted">Penulis: <strong>${item.namaPenulis}</strong> | Kategori: <strong>${item.kategori}</strong></p>
+            <p class="small text-muted">Penulis: <strong>${item.namaPenulis}</strong> | Kategori: <strong>${item.kategori}</strong> | Status: <strong>${item.status}</strong></p>
             ${item.gambar ? `<img src="${item.gambar}" class="img-fluid rounded mb-3" style="max-height:280px; width:100%; object-fit:cover;">` : ''}
             <div class="p-3 bg-light text-dark rounded" style="white-space: pre-line; max-height: 320px; overflow-y: auto; text-align: justify;">${item.isi}</div>
           </div>
         `,
-        width: '700px',
-        confirmButtonText: 'Tutup'
+        width: '720px',
+        showCancelButton: true,
+        confirmButtonText: '<i class="bi bi-pencil"></i> Edit Berita Ini',
+        cancelButtonText: 'Tutup',
+        confirmButtonColor: '#f59e0b'
+      }).then((r) => {
+        if (r.isConfirmed) startAdminEditNews(beritaId);
       });
     }
 
@@ -1785,8 +2302,9 @@
             <td>${item.views || 0}</td>
             <td>
               <div class="btn-group btn-group-sm">
-                <button onclick="previewAdminNews('${item.beritaId}')" class="btn btn-outline-primary"><i class="bi bi-eye"></i></button>
-                <button onclick="deleteNewsAdmin('${item.beritaId}')" class="btn btn-outline-danger"><i class="bi bi-trash"></i></button>
+                <button onclick="previewAdminNews('${item.beritaId}')" class="btn btn-outline-primary" title="Pratinjau"><i class="bi bi-eye"></i></button>
+                <button onclick="startAdminEditNews('${item.beritaId}')" class="btn btn-outline-warning" title="Edit / Ubah Status"><i class="bi bi-pencil"></i></button>
+                <button onclick="deleteNewsAdmin('${item.beritaId}')" class="btn btn-outline-danger" title="Hapus Permanen"><i class="bi bi-trash"></i></button>
               </div>
             </td>
           </tr>`;
@@ -1878,6 +2396,23 @@
       });
     }
 
+    async function handleSavePortalSettings() {
+      const btn = document.getElementById('btnSavePortalSettings');
+      btn.disabled = true;
+      const settings = {
+        tagline: document.getElementById('inputPortalTagline').value.trim(),
+        announcementText: document.getElementById('inputAnnouncementText').value.trim(),
+        announcementActive: document.getElementById('switchAnnouncementActive').checked
+      };
+      const res = await callApi("savePortalSettings", { settings });
+      btn.disabled = false;
+      if (res.success) {
+        sessionStorage.removeItem('jsit_public_news');
+        fetchPortalNews();
+        Swal.fire('Tersimpan', res.message, 'success');
+      }
+    }
+
     async function handleSaveContact() {
       const phone = document.getElementById('inputAdminPhone').value.trim();
       if (!phone) return;
@@ -1886,6 +2421,30 @@
         currentAdminPhone = phone.replace(/[^0-9]/g, '');
         Swal.fire('Tersimpan', res.message, 'success');
       }
+    }
+
+    // EKSPOR LAPORAN REDAKSI KE CSV
+    function exportNewsToCSV() {
+      if (!adminNewsCache.length) return Swal.fire('Info', 'Belum ada data berita untuk diekspor.', 'info');
+      const headers = ["ID Berita", "Penulis", "Judul", "Kategori", "Tanggal Kegiatan", "Tanggal Kirim", "Status", "Views"];
+      const rows = adminNewsCache.map(n => [
+        n.beritaId,
+        `"${(n.namaPenulis || '').replace(/"/g, '""')}"`,
+        `"${(n.judul || '').replace(/"/g, '""')}"`,
+        n.kategori,
+        n.tanggalKegiatan,
+        n.tanggalKirim,
+        n.status,
+        n.views || 0
+      ]);
+      const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows.map(e => e.join(","))].join("\n");
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement("a");
+      link.setAttribute("href", encodedUri);
+      link.setAttribute("download", `Laporan_Redaksi_JSIT_${new Date().toISOString().slice(0,10)}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
     }
 
     function switchAdminTab(e, tabId) {

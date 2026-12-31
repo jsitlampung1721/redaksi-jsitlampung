@@ -143,6 +143,39 @@
     }
     @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
+    /* Modern Hero Slider */
+    .hero-slide-item {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+    .hero-slide-item.active {
+      opacity: 1;
+      visibility: visible;
+      z-index: 1;
+    }
+    .hero-slide-item img {
+      transition: transform 6s ease;
+    }
+    .hero-slide-item.active img {
+      transform: scale(1.05);
+    }
+    .hero-dot-pill {
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.45);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .hero-dot-pill.active {
+      width: 26px;
+      background: #fbbf24;
+      box-shadow: 0 0 10px rgba(251, 191, 36, 0.6);
+    }
+
     /* Inputs & Tables */
     .input-app {
       background-color: var(--bg-subtle);
@@ -655,6 +688,13 @@
     let readerFontSize = 1.05, currentRecapList = [];
     const adminPageState = { mod: 1, allNews: 1, users: 1, recap: 1 };
 
+    // Hero Slider State
+    let heroSlidesData = [];
+    let heroCurrentIndex = 0;
+    let heroIsPlaying = true;
+    let heroInterval = null;
+    let heroTouchStartX = 0;
+
     window.addEventListener('scroll', () => {
       const h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
       document.getElementById('topScrollIndicator').style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + "%";
@@ -754,32 +794,106 @@
         const totalV = rawPublicNews.reduce((s, n) => s + (Number(n.views) || 0), 0);
         document.getElementById('heroStatViews').innerText = totalV.toLocaleString('id-ID');
         renderTicker(publicNewsCache);
-        renderHeroLead(publicNewsCache[0]);
+        renderHeroSlider(publicNewsCache.slice(0, 5));
         renderTrendingTop3(rawPublicNews);
         handlePublicSearch();
       } else renderFallbackData();
     }
 
-    function renderHeroLead(main) {
-      if (!main) return;
+    function renderHeroSlider(slides) {
+      heroSlidesData = slides || [];
+      if (!heroSlidesData.length) return;
+      heroCurrentIndex = 0;
       const fallbackImg = 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80';
-      document.getElementById('heroLeadContainer').innerHTML = `
-        <div onclick="readPublicNewsModal('${main.beritaId || 0}')" class="relative h-full min-h-[360px] sm:min-h-[410px] rounded-3xl overflow-hidden cursor-pointer group shadow-xl shadow-indigo-900/10 bg-indigo-950">
-          <img src="${main.gambar || fallbackImg}" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" alt="Lead">
-          <div class="absolute inset-0 bg-gradient-to-t from-indigo-950/95 via-indigo-950/40 to-transparent flex flex-col justify-end p-6 sm:p-9">
-            <div class="flex items-center gap-2 mb-3">
-              <span class="px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider ${getCatBadge(main.kategori)}">${main.kategori || 'UTAMA'}</span>
-              <span class="px-2.5 py-1 rounded-full bg-white/20 backdrop-blur text-amber-300 text-[10px] font-bold">★ Sorotan Utama</span>
+      const container = document.getElementById('heroLeadContainer');
+
+      container.innerHTML = `
+        <div id="heroSliderBox" class="relative h-full min-h-[380px] sm:min-h-[420px] rounded-3xl overflow-hidden group shadow-xl shadow-indigo-900/10 bg-indigo-950 select-none">
+          <!-- Slides -->
+          ${heroSlidesData.map((main, idx) => `
+            <div class="hero-slide-item ${idx === 0 ? 'active' : ''} cursor-pointer" onclick="readPublicNewsModal('${main.beritaId || idx}')">
+              <img src="${main.gambar || fallbackImg}" class="w-full h-full object-cover" alt="${(main.judul || 'Headline').replace(/"/g, '&quot;')}">
+              <div class="absolute inset-0 bg-gradient-to-t from-indigo-950/95 via-indigo-950/40 to-transparent flex flex-col justify-end p-6 sm:p-9 pb-16 sm:pb-14">
+                <div class="flex items-center gap-2 mb-3">
+                  <span class="px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider ${getCatBadge(main.kategori)}">${main.kategori || 'UTAMA'}</span>
+                  <span class="px-2.5 py-1 rounded-full bg-white/20 backdrop-blur text-amber-300 text-[10px] font-bold">★ Sorotan Terbaru</span>
+                </div>
+                <h1 class="font-display text-white text-2xl sm:text-4xl font-extrabold leading-tight mb-3 line-clamp-2">${main.judul || main.title}</h1>
+                <p class="text-xs sm:text-sm text-indigo-100/90 line-clamp-2 mb-4 max-w-2xl">${main.ringkasan || stripHtml(main.isi)}</p>
+                <div class="text-xs text-indigo-100 flex flex-wrap gap-4 font-medium">
+                  <span><i class="bi bi-person-circle text-amber-300 mr-1"></i>${main.namaPenulis || 'Redaksi'}</span>
+                  <span><i class="bi bi-calendar3 text-teal-300 mr-1"></i>${main.tanggalKegiatan || main.tanggalKirim || ''}</span>
+                  <span><i class="bi bi-eye text-rose-300 mr-1"></i>${main.views || 0} pembaca</span>
+                </div>
+              </div>
             </div>
-            <h1 class="font-display text-white text-2xl sm:text-4xl font-extrabold leading-tight mb-3">${main.judul || main.title}</h1>
-            <p class="text-xs sm:text-sm text-indigo-100/90 line-clamp-2 mb-4 max-w-2xl">${main.ringkasan || stripHtml(main.isi)}</p>
-            <div class="text-xs text-indigo-100 flex flex-wrap gap-4 font-medium">
-              <span><i class="bi bi-person-circle text-amber-300 mr-1"></i>${main.namaPenulis || 'Redaksi'}</span>
-              <span><i class="bi bi-calendar3 text-teal-300 mr-1"></i>${main.tanggalKegiatan || main.tanggalKirim || ''}</span>
-              <span><i class="bi bi-eye text-rose-300 mr-1"></i>${main.views || 0} pembaca</span>
+          `).join('')}
+
+          <!-- Prev / Next Arrows (Visible on Hover) -->
+          <button type="button" onclick="event.stopPropagation(); heroPrevSlide();" aria-label="Sebelumnya"
+            class="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-slate-950/55 hover:bg-indigo-600 backdrop-blur-md text-white border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-300 shadow-lg">
+            <i class="fa-solid fa-chevron-left text-sm"></i>
+          </button>
+          <button type="button" onclick="event.stopPropagation(); heroNextSlide();" aria-label="Berikutnya"
+            class="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-slate-950/55 hover:bg-indigo-600 backdrop-blur-md text-white border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all duration-300 shadow-lg">
+            <i class="fa-solid fa-chevron-right text-sm"></i>
+          </button>
+
+          <!-- Bottom Modern Pagination & Pause Control -->
+          <div class="absolute bottom-4 left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-6 z-20 flex items-center gap-3 px-3.5 py-2 rounded-full bg-slate-950/55 backdrop-blur-md border border-white/15 shadow-lg">
+            <button type="button" id="heroPauseBtn" onclick="event.stopPropagation(); toggleHeroAutoplay();" title="Jeda / Putar Otomatis"
+              class="w-6 h-6 rounded-full bg-white/15 hover:bg-amber-400 hover:text-slate-950 text-white flex items-center justify-center text-[10px] transition">
+              <i class="fa-solid fa-${heroIsPlaying ? 'pause' : 'play'}"></i>
+            </button>
+            <div class="h-3.5 w-px bg-white/20"></div>
+            <div class="flex items-center gap-1.5" id="heroDotsContainer">
+              ${heroSlidesData.map((_, idx) => `
+                <button type="button" aria-label="Slide ${idx + 1}" onclick="event.stopPropagation(); goToHeroSlide(${idx});"
+                  class="hero-dot-pill ${idx === 0 ? 'active' : ''}"></button>
+              `).join('')}
             </div>
           </div>
         </div>`;
+
+      // Touch swipe support for mobile
+      const sliderBox = document.getElementById('heroSliderBox');
+      if (sliderBox) {
+        sliderBox.addEventListener('touchstart', (e) => { heroTouchStartX = e.changedTouches[0].screenX; }, { passive: true });
+        sliderBox.addEventListener('touchend', (e) => {
+          const diff = e.changedTouches[0].screenX - heroTouchStartX;
+          if (Math.abs(diff) > 45) diff < 0 ? heroNextSlide() : heroPrevSlide();
+        }, { passive: true });
+      }
+
+      startHeroAutoplay();
+    }
+
+    function goToHeroSlide(index) {
+      const slides = document.querySelectorAll('.hero-slide-item');
+      const dots = document.querySelectorAll('.hero-dot-pill');
+      if (!slides.length) return;
+      slides[heroCurrentIndex]?.classList.remove('active');
+      dots[heroCurrentIndex]?.classList.remove('active');
+      heroCurrentIndex = (index + slides.length) % slides.length;
+      slides[heroCurrentIndex]?.classList.add('active');
+      dots[heroCurrentIndex]?.classList.add('active');
+    }
+
+    function heroNextSlide() { goToHeroSlide(heroCurrentIndex + 1); if (heroIsPlaying) startHeroAutoplay(); }
+    function heroPrevSlide() { goToHeroSlide(heroCurrentIndex - 1); if (heroIsPlaying) startHeroAutoplay(); }
+
+    function startHeroAutoplay() {
+      clearInterval(heroInterval);
+      if (!heroIsPlaying || heroSlidesData.length < 2) return;
+      heroInterval = setInterval(() => { goToHeroSlide(heroCurrentIndex + 1); }, 5000);
+    }
+
+    function toggleHeroAutoplay() {
+      heroIsPlaying = !heroIsPlaying;
+      const btn = document.getElementById('heroPauseBtn');
+      if (btn) btn.innerHTML = `<i class="fa-solid fa-${heroIsPlaying ? 'pause' : 'play'}"></i>`;
+      if (heroIsPlaying) startHeroAutoplay();
+      else clearInterval(heroInterval);
     }
 
     function renderTrendingTop3(all) {
@@ -886,7 +1000,7 @@
       rawPublicNews = sample; publicNewsCache = sample;
       document.getElementById('heroStatArticles').innerText = sample.length;
       document.getElementById('heroStatViews').innerText = '455';
-      renderTicker(sample); renderHeroLead(sample[0]); renderTrendingTop3(sample); renderNewsGrid(sample);
+      renderTicker(sample); renderHeroSlider(sample); renderTrendingTop3(sample); renderNewsGrid(sample);
     }
 
     function compressImage(file, maxWidth = 1200, quality = 0.78) {
